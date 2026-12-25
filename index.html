@@ -675,6 +675,18 @@
           <svg class="menu-arrow-svg" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
         </a>
 
+        <!-- WINTER Photobooth 導覽連結 -->
+        <a class="menu-link-item" href="https://happy-winter-photobooth.netlify.app/" target="_blank" rel="noopener">
+          <div class="menu-left-content">
+            <svg class="menu-icon-svg" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+            <div>
+              <div>WINTER Photobooth</div>
+              <span class="desc">前往拍貼</span>
+            </div>
+          </div>
+          <svg class="menu-arrow-svg" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
+        </a>
+
         <a class="menu-link-item" href="https://u11150003-arch.github.io/winter-wildwest/" target="_blank" rel="noopener">
           <div class="menu-left-content">
             <svg class="menu-icon-svg" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
@@ -1574,6 +1586,21 @@
 [03:44.58]바라볼 수 있지 않을까
 能否看見那些星光呢`;
 
+    const FOREVER_LOVE_LRC_TEXT = `[00:15.11]愛你不是因為你的美而已
+[00:21.47]我越來越愛你 每個眼神觸動我的心
+[00:29.17]因為你讓我看見 forever 才瞭解自己
+[00:37.14]未來這些日子 要好好珍惜
+[00:44.31]愛我有些痛苦 有些不公平
+[00:50.70]如果真的愛我 不是理所當然的決定
+[00:58.36]感到你的呼吸在我耳邊 像微風神奇
+[01:06.34]溫柔地安撫我的不安定
+[01:12.76]所以我要每天研究你的笑容
+[01:21.25]Ooh 多麼自然
+[01:31.09]Forever love, forever love
+[01:38.52]我只想用我這一輩子去愛你
+[01:45.45]從今以後你會是所有
+[01:55.29]幸福的理由`;
+
     const BE_BE_YOUR_LOVE_LRC_TEXT = `[00:10.61]If I could take you away
 如果我能帶你遠走高飛
 [00:17.24]Pretend I was queen
@@ -2221,6 +2248,20 @@ Audre 說，她看見你在午夜十二點後仍在外頭
             duration: 235,
             volume: 0.65,
             lyrics: parseLrc(VOYAGE_LRC_TEXT)
+          },
+          {
+            title: "Forever Love",
+            artist: "WINTER",
+            source: "https://raw.githubusercontent.com/u11150003-arch/WINTER-PLAYLIST/main/08Forever_Love.mp3",
+            cover: "assets/soloalbum/forever_love_cover.JPG",
+            labelImg: "assets/solocd/forever_love_cd.PNG",
+            backCover: "assets/soloalbum/forever_love_cover.JPG",
+            imgScale: 1.0,
+            imgOffsetX: 0.0,
+            imgOffsetY: 0.0,
+            duration: 135,
+            volume: 0.75,
+            lyrics: parseLrc(FOREVER_LOVE_LRC_TEXT)
           }
         ]
       },
@@ -2347,7 +2388,7 @@ Audre 說，她看見你在午夜十二點後仍在外頭
 
     let store = TWO_PLAYLISTS_DATA;
     try {
-      const saved = JSON.parse(localStorage.getItem('winter_playlist_store_v90'));
+      const saved = JSON.parse(localStorage.getItem('winter_playlist_store_v92'));
       if (Array.isArray(saved) && saved.length > 0 && saved[0].songs && saved[0].songs.length > 0) {
         store = saved;
       }
@@ -2358,7 +2399,7 @@ Audre 說，她看見你在午夜十二點後仍在外頭
     let modelScale = parseFloat(localStorage.getItem('winter_model_scale')) || 1.0;
 
     function persistData() {
-      localStorage.setItem('winter_playlist_store_v90', JSON.stringify(store));
+      localStorage.setItem('winter_playlist_store_v92', JSON.stringify(store));
       localStorage.setItem('winter_model_scale', modelScale);
     }
 
@@ -2446,7 +2487,6 @@ Audre 說，她看見你在午夜十二點後仍在外頭
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     container.appendChild(renderer.domElement);
 
-    // 降低光線強度，避免白色封面在特定視角過曝死白
     const ambLight = new THREE.AmbientLight(0xffffff, 1.45);
     scene.add(ambLight);
 
@@ -2531,16 +2571,16 @@ Audre 說，她看見你在午夜十二點後仍在外頭
     }
 
     const texLoader = new THREE.TextureLoader();
+    texLoader.setCrossOrigin('anonymous');
 
     const coverGeo = new THREE.BoxGeometry(2.0, 2.0, 0.05);
-    // 粗糙度提高至 0.55，防止白底或亮藍色封面反射眩光
     const coverSideMat = [
-      new THREE.MeshStandardMaterial({ color: 0x14151a, roughness: 0.6 }), // 右側
-      new THREE.MeshStandardMaterial({ color: 0x14151a, roughness: 0.6 }), // 左側
-      new THREE.MeshStandardMaterial({ color: 0x14151a, roughness: 0.6 }), // 頂部
-      new THREE.MeshStandardMaterial({ color: 0x14151a, roughness: 0.6 }), // 底部
-      new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.55 }), // 正面
-      new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.55 })  // 背面
+      new THREE.MeshStandardMaterial({ color: 0x14151a, roughness: 0.6 }),
+      new THREE.MeshStandardMaterial({ color: 0x14151a, roughness: 0.6 }),
+      new THREE.MeshStandardMaterial({ color: 0x14151a, roughness: 0.6 }),
+      new THREE.MeshStandardMaterial({ color: 0x14151a, roughness: 0.6 }),
+      new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.55 }),
+      new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.55 })
     ];
     const coverMesh = new THREE.Mesh(coverGeo, coverSideMat);
     coverMesh.position.set(-0.55, 0, 0);
@@ -3067,7 +3107,7 @@ Audre 說，她看見你在午夜十二點後仍在外頭
     };
 
     document.getElementById('menu-btn-reset').onclick = () => {
-      localStorage.removeItem('winter_playlist_store_v90');
+      localStorage.removeItem('winter_playlist_store_v92');
       window.location.reload();
     };
 
