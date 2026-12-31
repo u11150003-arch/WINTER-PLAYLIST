@@ -1606,7 +1606,7 @@
 [04:52.87]자꾸만 가슴이 미어져 
 心口痛得幾乎碎裂
 [05:02.64]어떡하죠 이젠
-如今我該怎麼辦？
+如今該怎麼辦？
 [05:08.75]어떡하죠 이젠
 我究竟該怎麼辦？`;
 
@@ -1709,6 +1709,71 @@
 [01:38.52]我只想用我這一輩子去愛你
 [01:45.45]從今以後你會是所有
 [01:55.29]幸福的理由`;
+
+    const FOR_LOVERS_WHO_HESITATE_LRC_TEXT = `[00:01.77]나는 읽기 쉬운 마음이야
+我的心意，向來不難讀懂
+[00:11.02]당신도 스윽 훑고 가셔요
+你也不妨輕輕讀過
+[00:16.58]달랠 길 없는 외로운 마음 있지
+那顆無處安放、無人安慰的孤單心事
+[00:23.10]머물다 가셔요 음
+不妨為我停留片刻
+[00:31.00]내게 긴 여운을 남겨줘요
+請為我留下久久不散的餘韻
+[00:37.32]사랑을 사랑을 해줘요
+請愛我，請好好愛我
+[00:45.29]할 수 있다면 그럴 수만 있다면
+如果可以的話，只要能夠如此
+[00:51.93]새하얀 빛으로 그댈 비춰 줄게요
+我會用純白的光芒照亮你
+[00:58.03]그러다 밤이 찾아오면
+當夜幕悄然降臨
+[01:06.01]우리 둘만의 비밀을 새겨요
+就刻下只屬於我們的秘密
+[01:13.45]추억할 그 밤 위에 갈피를 꽂고 선
+在那值得回憶的夜晚，夾上一枚書籤
+[01:20.83]남몰래 펼쳐보아요
+再悄悄地翻開細看
+[01:42.31]나의 자라나는 마음을
+我那逐漸滋長的心意
+[01:48.95]못 본채 꺾어 버릴 수는 없네
+我無法假裝看不見，任它凋落
+[01:56.66]미련 남길바엔 그리워 아픈 게 나아
+與其留下遺憾，不如為思念而心痛
+[02:03.30]서둘러 안겨본 그 품은 따스할 테니
+曾匆匆依偎過的懷抱，想必依然溫暖
+[02:09.68]그러다 밤이 찾아오면
+當夜幕悄然降臨
+[02:17.38]우리 둘만의 비밀을 새겨요
+就刻下只屬於我們的秘密
+[02:25.09]추억할 그 밤 위에 갈피를 꽂고 선
+在那值得回憶的夜晚，夾上一枚書籤
+[02:32.28]남몰래 펼쳐보아요
+再悄悄地翻開細看
+[02:38.12]언젠가 또 그날이 온대도
+即使那一天終有一天再次到來
+[02:46.35]우린 서둘러 뒤돌지 말아요
+我們也別急著轉身離去
+[02:53.79]마주보던 그대로 뒷걸음치면서
+就這樣望著彼此，慢慢向後退
+[03:02.83]서로의 안녕을 보아요
+目送彼此道一聲珍重
+[03:20.91]피고 지는 마음을 알아요
+我懂得心意也有花開花落
+[03:28.04]다시 돌아온 계절도
+即使季節再次輪轉
+[03:35.46]난 한 동안 새 활짝 피었다 질래
+我仍想再燦爛盛開一陣子，再悄然凋謝
+[03:43.68]또 한번 영원히
+再一次，直到永遠
+[03:54.07]그럼에도 내 사랑은
+即便如此，我的愛
+[03:58.28]또 같은 꿈을 꾸고
+依然做著同樣的夢
+[04:08.24]그럼에도 꾸던 꿈을
+即便如此，那個曾做過的夢
+[04:12.90]난 또 미루진 않을거야
+我不會再猶豫了`;
 
     const BE_BE_YOUR_LOVE_LRC_TEXT = `[00:10.61]If I could take you away
 如果我能帶你遠走高飛
@@ -2371,6 +2436,20 @@ Audre 說，她看見你在午夜十二點後仍在外頭
             duration: 135,
             volume: 0.75,
             lyrics: parseLrc(FOREVER_LOVE_LRC_TEXT)
+          },
+          {
+            title: "for lovers who hesitate",
+            artist: "WINTER",
+            source: "https://raw.githubusercontent.com/u11150003-arch/WINTER-PLAYLIST/main/09for%20lovers%20who%20hesitate_winter.mp3",
+            cover: "assets/soloalbum/or%20lovers%20who%20hesitate_album.PNG",
+            labelImg: "assets/solocd/or%20lovers%20who%20hesitate_cd.PNG",
+            backCover: "assets/soloalbum/or%20lovers%20who%20hesitate_album.PNG",
+            imgScale: 1.0,
+            imgOffsetX: 0.0,
+            imgOffsetY: 0.0,
+            duration: 266,
+            volume: 0.75,
+            lyrics: parseLrc(FOR_LOVERS_WHO_HESITATE_LRC_TEXT)
           }
         ]
       },
@@ -2497,7 +2576,7 @@ Audre 說，她看見你在午夜十二點後仍在外頭
 
     let store = TWO_PLAYLISTS_DATA;
     try {
-      const saved = JSON.parse(localStorage.getItem('winter_playlist_store_v93'));
+      const saved = JSON.parse(localStorage.getItem('winter_playlist_store_v94'));
       if (Array.isArray(saved) && saved.length > 0 && saved[0].songs && saved[0].songs.length > 0) {
         store = saved;
       }
@@ -2508,7 +2587,7 @@ Audre 說，她看見你在午夜十二點後仍在外頭
     let modelScale = parseFloat(localStorage.getItem('winter_model_scale')) || 1.0;
 
     function persistData() {
-      localStorage.setItem('winter_playlist_store_v93', JSON.stringify(store));
+      localStorage.setItem('winter_playlist_store_v94', JSON.stringify(store));
       localStorage.setItem('winter_model_scale', modelScale);
     }
 
@@ -2558,7 +2637,7 @@ Audre 說，她看見你在午夜十二點後仍在外頭
 
       if (!url.startsWith('http://') && !url.startsWith('https://') && !url.startsWith('data:')) {
         const cleanPath = url.replace(/^\.\//, '');
-        return offline ? ('./' + cleanPath) : (BASE_REPO_URL + cleanPath);
+        return offline ? ('./' + decodeURIComponent(cleanPath)) : (BASE_REPO_URL + cleanPath);
       }
 
       if (offline && url.includes('WINTER-PLAYLIST/main/')) {
@@ -3260,7 +3339,7 @@ Audre 說，她看見你在午夜十二點後仍在外頭
     };
 
     document.getElementById('menu-btn-reset').onclick = () => {
-      localStorage.removeItem('winter_playlist_store_v93');
+      localStorage.removeItem('winter_playlist_store_v94');
       window.location.reload();
     };
 
