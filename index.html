@@ -35,4 +35,3633 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com">
-  <link href="https://fonts.googleapis.com/css2
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&family=Syne:wght@500;700&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+  <style>
+    @font-face {
+      font-family: 'Chocolate Classical Sans';
+      src: local('Chocolate Classical Sans'), local('ChocolateClassicalSans'), local('Chocolate Classical Sans Medium');
+      font-weight: normal;
+      font-style: normal;
+    }
+
+    :root {
+      --bg: #18191e;
+      --deck-bg: #131418;
+      --steel: #f4f4f5;
+      --steel-dim: #9ca3af;
+      --steel-border: #2a2c35;
+      --accent-glow: rgba(244, 244, 245, 0.25);
+      --app-height: 100vh;
+      --star-cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path fill="rgba(255,255,255,0.65)" stroke="rgba(0,0,0,0.5)" stroke-width="0.8" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>') 12 12, pointer;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    button, select, input[type="range"], .menu-link-item, .seek-groove, .lyric-row, .brand-title, .threads-link {
+      cursor: var(--star-cursor) !important;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      height: var(--app-height);
+      background: var(--bg) !important;
+      color: var(--steel);
+      font-family: 'Syne', 'Chocolate Classical Sans', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow: hidden;
+      position: fixed;
+      inset: 0;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-flex-direction: column;
+      flex-direction: column;
+      -webkit-justify-content: space-between;
+      justify-content: space-between;
+    }
+
+    header {
+      padding: calc(12px + env(safe-area-inset-top, 0px)) 18px 4px;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-align-items: center;
+      align-items: center;
+      -webkit-justify-content: space-between;
+      justify-content: space-between;
+      z-index: 30;
+      background: var(--bg) !important;
+      -webkit-flex-shrink: 0;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: 2px;
+      color: #ffffff;
+    }
+
+    .admin-star-btn {
+      background: none;
+      border: none;
+      outline: none;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-align-items: center;
+      align-items: center;
+      -webkit-justify-content: center;
+      justify-content: center;
+      padding: 6px;
+      color: rgba(255, 255, 255, 0.45);
+      font-size: 1.15rem;
+      line-height: 1;
+      -webkit-transition: all 0.25s ease;
+      transition: all 0.25s ease;
+      text-shadow: 0 0 4px rgba(255, 255, 255, 0.2);
+    }
+    .admin-star-btn:hover, .admin-star-btn:active {
+      color: rgba(255, 255, 255, 0.95);
+      -webkit-transform: scale(1.15);
+      transform: scale(1.15);
+      text-shadow: 0 0 10px rgba(255, 255, 255, 0.6);
+    }
+
+    main {
+      -webkit-flex: 1;
+      flex: 1;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-flex-direction: column;
+      flex-direction: column;
+      position: relative;
+      min-height: 0;
+      overflow: hidden;
+      background: var(--bg) !important;
+    }
+
+    #threejs-box {
+      width: 100%;
+      height: 52%;
+      position: relative;
+      touch-action: none;
+      cursor: grab;
+      background: transparent !important;
+    }
+    #threejs-box:active {
+      cursor: grabbing;
+    }
+
+    .info-lyrics-container {
+      height: 48%;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-flex-direction: column;
+      flex-direction: column;
+      -webkit-align-items: center;
+      align-items: center;
+      position: relative;
+      padding: 0 16px;
+      mask-image: linear-gradient(to bottom, transparent 0%, black 15%, black 85%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 15%, black 85%, transparent 100%);
+    }
+
+    .track-meta {
+      text-align: center;
+      margin-bottom: 2px;
+      z-index: 10;
+    }
+    .track-meta h1 {
+      font-family: 'Orbitron', 'Syne', 'Chocolate Classical Sans', sans-serif;
+      font-size: 1.05rem;
+      letter-spacing: 1px;
+      color: #ffffff;
+    }
+    .track-meta p {
+      font-size: 0.75rem;
+      color: var(--steel-dim);
+      margin-top: 2px;
+      font-family: 'Syne', sans-serif;
+      letter-spacing: 1px;
+    }
+
+    .lyrics-view {
+      width: 100%;
+      max-width: 640px;
+      -webkit-flex: 1;
+      flex: 1;
+      overflow-y: auto;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-flex-direction: column;
+      flex-direction: column;
+      gap: 16px;
+      padding: 24px 16px 80px;
+      scrollbar-width: none;
+    }
+    .lyrics-view::-webkit-scrollbar {
+      display: none;
+    }
+
+    .lyric-row {
+      text-align: center;
+      color: #6b7280;
+      line-height: 1.45;
+      -webkit-transition: all 0.25s ease;
+      transition: all 0.25s ease;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-flex-direction: column;
+      flex-direction: column;
+      -webkit-align-items: center;
+      align-items: center;
+      gap: 3px;
+    }
+    .lyric-primary {
+      font-size: 0.85rem;
+      font-family: 'Syne', 'Chocolate Classical Sans', sans-serif;
+    }
+    .lyric-trans {
+      font-size: 0.78rem;
+      color: #585c6d;
+      font-family: 'Chocolate Classical Sans', sans-serif;
+      letter-spacing: 0.5px;
+    }
+
+    .lyric-row.active {
+      -webkit-transform: scale(1.02);
+      transform: scale(1.02);
+    }
+    .lyric-row.active .lyric-primary {
+      color: #ffffff;
+      font-size: 0.98rem;
+      font-weight: 600;
+      text-shadow: 0 0 10px rgba(255, 255, 255, 0.4);
+    }
+    .lyric-row.active .lyric-trans {
+      color: #e4e4e7;
+      font-size: 0.88rem;
+      font-weight: 500;
+    }
+
+    footer.retro-deck {
+      background: var(--deck-bg) !important;
+      border-top: 1px solid var(--steel-border);
+      box-shadow: 0 -8px 30px rgba(0,0,0,0.5);
+      padding: 10px 16px calc(22px + env(safe-area-inset-bottom, 16px));
+      z-index: 25;
+      width: 100%;
+      -webkit-flex-shrink: 0;
+      flex-shrink: 0;
+    }
+
+    .timeline-strip {
+      display: -webkit-flex;
+      display: flex;
+      -webkit-align-items: center;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      max-width: 520px;
+      margin: 0 auto 10px;
+      padding: 0 4px;
+    }
+    .retro-time {
+      font-family: 'Orbitron', monospace;
+      font-size: 0.72rem;
+      color: var(--steel-dim);
+      min-width: 38px;
+    }
+
+    .seek-groove {
+      -webkit-flex: 1;
+      flex: 1;
+      height: 24px;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-align-items: center;
+      align-items: center;
+      position: relative;
+      touch-action: none;
+    }
+    .seek-track {
+      width: 100%;
+      height: 4px;
+      background: #23252d;
+      border-radius: 2px;
+      position: relative;
+    }
+    .seek-bar {
+      height: 100%;
+      background: linear-gradient(90deg, #6b7280, #e4e4e7);
+      border-radius: 2px;
+      width: 0%;
+      pointer-events: none;
+      position: relative;
+    }
+    .seek-thumb {
+      position: absolute;
+      right: -5px;
+      top: -4px;
+      width: 12px;
+      height: 12px;
+      background: #ffffff;
+      border-radius: 50%;
+      box-shadow: 0 0 8px rgba(255,255,255,0.8);
+      pointer-events: none;
+    }
+
+    .deck-controls {
+      display: -webkit-flex;
+      display: flex;
+      -webkit-align-items: center;
+      align-items: center;
+      -webkit-justify-content: space-between;
+      justify-content: space-between;
+      width: 100%;
+      max-width: 520px;
+      margin: 0 auto;
+      gap: 10px;
+      padding: 0 2px;
+    }
+
+    .steel-select-group {
+      display: -webkit-flex;
+      display: flex;
+      gap: 8px;
+      -webkit-flex: 1;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .steel-select {
+      background: #1c1d24;
+      border: 1px solid #333642;
+      color: #e4e4e7;
+      font-family: 'Syne', 'Noto Sans TC', sans-serif !important;
+      font-size: 0.72rem;
+      letter-spacing: 0.2px;
+      font-weight: 600;
+      padding: 6px 8px;
+      border-radius: 6px;
+      outline: none;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      overflow: hidden;
+      -webkit-transition: all 0.2s ease;
+      transition: all 0.2s ease;
+    }
+    #sel-playlist {
+      -webkit-flex: 0 0 122px;
+      flex: 0 0 122px;
+      min-width: 112px;
+    }
+    #sel-song {
+      -webkit-flex: 1;
+      flex: 1;
+      min-width: 0;
+      width: 100%;
+    }
+
+    .steel-select:focus, .steel-select:hover {
+      border-color: #555869;
+    }
+    .steel-select option {
+      font-family: 'Syne', 'Noto Sans TC', sans-serif !important;
+      background: #1c1d24;
+      color: #fff;
+    }
+
+    /* 電腦大螢幕（筆電、桌機、iMac）：適中比例，長歌名完整顯示且不過長 */
+    @media (min-width: 768px) {
+      .timeline-strip, .deck-controls {
+        max-width: 700px;
+        width: 85vw;
+      }
+      .steel-select-group {
+        gap: 8px;
+        -webkit-justify-content: flex-start;
+        justify-content: flex-start;
+      }
+      .steel-select {
+        font-size: 0.82rem;
+        padding: 6px 10px;
+      }
+      #sel-playlist {
+        -webkit-flex: 0 0 165px;
+        flex: 0 0 165px;
+      }
+      #sel-song {
+        -webkit-flex: 1;
+        flex: 1;
+        min-width: 240px;
+        max-width: 340px;
+      }
+    }
+
+    .buttons-group {
+      display: -webkit-flex;
+      display: flex;
+      -webkit-align-items: center;
+      align-items: center;
+      gap: 8px;
+      -webkit-flex-shrink: 0;
+      flex-shrink: 0;
+    }
+    .steel-knob-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #2a2c36 0%, #171820 100%);
+      border: 1px solid #3e414f;
+      box-shadow: 0 3px 6px rgba(0,0,0,0.5), inset 0 1px 1px rgba(255,255,255,0.15);
+      display: -webkit-flex;
+      display: flex;
+      -webkit-align-items: center;
+      align-items: center;
+      -webkit-justify-content: center;
+      justify-content: center;
+      -webkit-transition: all 0.15s ease;
+      transition: all 0.15s ease;
+      -webkit-flex-shrink: 0;
+      flex-shrink: 0;
+    }
+    .steel-knob-btn:active {
+      -webkit-transform: scale(0.92);
+      transform: scale(0.92);
+    }
+    .steel-knob-btn svg {
+      width: 14px;
+      height: 14px;
+      fill: #d1d5db;
+    }
+
+    .play-master-btn {
+      width: 46px;
+      height: 46px;
+      background: radial-gradient(circle at 35% 35%, #4b4e5d 0%, #20222a 100%);
+      border: 1.5px solid #8b90a0;
+      box-shadow: 0 0 12px var(--accent-glow), inset 0 1px 2px rgba(255,255,255,0.25);
+    }
+    .play-master-btn svg {
+      width: 17px;
+      height: 17px;
+      fill: #ffffff;
+    }
+
+    .modal-veil {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.85);
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+      z-index: 100;
+      display: none;
+      -webkit-align-items: center;
+      align-items: center;
+      -webkit-justify-content: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-inner {
+      background: #181920;
+      border: 1px solid #333642;
+      border-radius: 12px;
+      width: 100%;
+      max-width: 520px;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 20px;
+      font-family: 'Syne', 'Chocolate Classical Sans', sans-serif;
+    }
+    .modal-inner h3 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.05rem;
+      color: #f4f4f5;
+      margin-bottom: 12px;
+      letter-spacing: 1px;
+    }
+
+    .menu-link-item {
+      display: -webkit-flex;
+      display: flex;
+      -webkit-align-items: center;
+      align-items: center;
+      -webkit-justify-content: space-between;
+      justify-content: space-between;
+      padding: 12px 14px;
+      background: #111216;
+      border: 1px solid #282a35;
+      border-radius: 8px;
+      color: #f4f4f5;
+      text-decoration: none;
+      font-size: 0.88rem;
+      margin-bottom: 8px;
+      -webkit-transition: all 0.2s ease;
+      transition: all 0.2s ease;
+    }
+    .menu-link-item:hover {
+      background: #1d1f27;
+      border-color: #4b4e5d;
+      -webkit-transform: translateX(2px);
+      transform: translateX(2px);
+    }
+    .menu-left-content {
+      display: -webkit-flex;
+      display: flex;
+      -webkit-align-items: center;
+      align-items: center;
+      gap: 12px;
+    }
+    .menu-icon-svg {
+      width: 18px;
+      height: 18px;
+      stroke: #9ca3af;
+      stroke-width: 1.75;
+      fill: none;
+      -webkit-flex-shrink: 0;
+      flex-shrink: 0;
+    }
+    .menu-arrow-svg {
+      width: 14px;
+      height: 14px;
+      stroke: #6b7280;
+      stroke-width: 2;
+      fill: none;
+    }
+
+    .menu-info-box {
+      display: -webkit-flex;
+      display: flex;
+      -webkit-align-items: flex-start;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      background: #121318;
+      border: 1px solid #242632;
+      border-radius: 8px;
+      color: #9ca3af;
+      font-size: 0.74rem;
+      line-height: 1.45;
+      margin-bottom: 8px;
+      font-family: 'Chocolate Classical Sans', sans-serif;
+    }
+    .menu-info-icon {
+      width: 15px;
+      height: 15px;
+      stroke: #6b7280;
+      stroke-width: 1.8;
+      fill: none;
+      -webkit-flex-shrink: 0;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .threads-link {
+      color: #f4f4f5;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      font-weight: 600;
+      -webkit-transition: color 0.2s ease;
+      transition: color 0.2s ease;
+    }
+    .threads-link:hover {
+      color: #60a5fa;
+    }
+
+    .field-row {
+      margin-bottom: 12px;
+    }
+    .field-row label {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--steel-dim);
+      margin-bottom: 4px;
+    }
+    .field-row input, .field-row textarea, .field-row select {
+      width: 100%;
+      background: #111216;
+      border: 1px solid #2d303a;
+      border-radius: 6px;
+      color: #fff;
+      font-size: 0.85rem;
+      padding: 8px 10px;
+      outline: none;
+    }
+    .field-row textarea {
+      font-family: monospace;
+      font-size: 0.78rem;
+      resize: vertical;
+    }
+    .btn-steel {
+      background: #2b2e3a;
+      border: 1px solid #454959;
+      color: #fafafa;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 6px;
+    }
+    .btn-cancel {
+      background: transparent;
+      border: 1px solid #333642;
+      color: #9ca3af;
+      padding: 8px 12px;
+      border-radius: 6px;
+    }
+    .song-item-row {
+      display: -webkit-flex;
+      display: flex;
+      -webkit-align-items: center;
+      align-items: center;
+      -webkit-justify-content: space-between;
+      justify-content: space-between;
+      padding: 6px 10px;
+      background: #111216;
+      border: 1px solid #242630;
+      margin-bottom: 4px;
+      border-radius: 4px;
+      font-size: 0.8rem;
+    }
+    .song-actions {
+      display: -webkit-flex;
+      display: flex;
+      gap: 4px;
+      -webkit-align-items: center;
+      align-items: center;
+    }
+    .btn-act {
+      border: none;
+      border-radius: 3px;
+      padding: 3px 6px;
+      font-size: 0.72rem;
+    }
+    .btn-edit { background: #3b82f6; color: #fff; }
+    .btn-del { background: #ef4444; color: #fff; }
+    .btn-order { background: #27272a; color: #d4d4d8; border: 1px solid #3f3f46; font-size: 0.7rem; padding: 2px 5px; }
+    .btn-order:disabled { opacity: 0.3; cursor: not-allowed; }
+
+    .preview-card-box {
+      background: #101115;
+      border: 1px dashed #3f4252;
+      border-radius: 8px;
+      padding: 10px;
+      display: -webkit-flex;
+      display: flex;
+      gap: 12px;
+      -webkit-align-items: center;
+      align-items: center;
+      margin-bottom: 14px;
+      cursor: default !important;
+      pointer-events: none !important;
+    }
+    .preview-cover-thumb {
+      width: 72px;
+      height: 72px;
+      border-radius: 4px;
+      border: 1px solid #2c2d38;
+      background-size: cover;
+      background-position: center;
+      -webkit-flex-shrink: 0;
+      flex-shrink: 0;
+      position: relative;
+      overflow: hidden;
+      cursor: default !important;
+      pointer-events: none !important;
+    }
+  </style>
+</head>
+<body>
+
+  <audio id="native-audio" playsinline webkit-playsinline preload="auto"></audio>
+
+  <header>
+    <div class="brand-title" id="logo-trigger">WINTER PLAYLIST</div>
+    <button class="admin-star-btn" id="btn-open-menu" title="Navigation & Settings">★</button>
+  </header>
+
+  <main>
+    <div id="threejs-box"></div>
+    <div class="info-lyrics-container">
+      <div class="track-meta">
+        <h1 id="disp-title">Lips</h1>
+        <p id="disp-artist">WINTER</p>
+      </div>
+      <div class="lyrics-view" id="lyrics-scroller"></div>
+    </div>
+  </main>
+
+  <footer class="retro-deck">
+    <div class="timeline-strip">
+      <span class="retro-time" id="lbl-curr">00:00</span>
+      <div class="seek-groove" id="seek-container">
+        <div class="seek-track">
+          <div class="seek-bar" id="seek-progress">
+            <div class="seek-thumb"></div>
+          </div>
+        </div>
+      </div>
+      <span class="retro-time" id="lbl-total">00:00</span>
+    </div>
+
+    <div class="deck-controls">
+      <div class="steel-select-group">
+        <select class="steel-select" id="sel-playlist"></select>
+        <select class="steel-select" id="sel-song"></select>
+      </div>
+
+      <div class="buttons-group">
+        <button class="steel-knob-btn" id="btn-prev" title="上一首">
+          <svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
+        </button>
+        <button class="steel-knob-btn play-master-btn" id="btn-play" title="播放 / 暫停">
+          <svg id="play-svg-icon" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </button>
+        <button class="steel-knob-btn" id="btn-next" title="下一首">
+          <svg viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 右上角導覽選單 -->
+  <div class="modal-veil" id="nav-modal">
+    <div class="modal-inner" style="max-width: 360px;">
+      <h3>WINTER SPACE</h3>
+      <div style="display:flex; flex-direction:column; gap:4px; margin-top:14px;">
+        
+        <div class="menu-link-item" id="menu-btn-reset">
+          <div class="menu-left-content">
+            <svg class="menu-icon-svg" viewBox="0 0 24 24"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
+            <div style="font-weight:600;">Reset Playlist 重新整理</div>
+          </div>
+          <svg class="menu-arrow-svg" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
+        </div>
+
+        <a class="menu-link-item" id="nav-link-desktop" href="https://winterdesktop.netlify.app" target="_blank" rel="noopener">
+          <div class="menu-left-content">
+            <svg class="menu-icon-svg" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            <div>
+              <div>WINTER Desktop</div>
+              <span class="desc">回到桌面</span>
+            </div>
+          </div>
+          <svg class="menu-arrow-svg" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
+        </a>
+
+        <!-- WINTER Photobooth 導覽連結 -->
+        <a class="menu-link-item" id="nav-link-photobooth" href="https://happy-winter-photobooth.netlify.app/" target="_blank" rel="noopener">
+          <div class="menu-left-content">
+            <svg class="menu-icon-svg" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+            <div>
+              <div>WINTER Photobooth</div>
+              <span class="desc">前往拍貼</span>
+            </div>
+          </div>
+          <svg class="menu-arrow-svg" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
+        </a>
+
+        <a class="menu-link-item" id="nav-link-wildwest" href="https://u11150003-arch.github.io/winter-wildwest/" target="_blank" rel="noopener">
+          <div class="menu-left-content">
+            <svg class="menu-icon-svg" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <div>
+              <div>WINTER WILD WEST</div>
+              <span class="desc">前往荒野西部視訊</span>
+            </div>
+          </div>
+          <svg class="menu-arrow-svg" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
+        </a>
+
+        <!-- KARINA PLAYLIST 導覽連結 -->
+        <a class="menu-link-item" href="https://karinaplaylist.netlify.app" target="_blank" rel="noopener">
+          <div class="menu-left-content">
+            <svg class="menu-icon-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
+            <div>
+              <div>KARINA PLAYLIST</div>
+              <span class="desc">前往劉知珉播放清單</span>
+            </div>
+          </div>
+          <svg class="menu-arrow-svg" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
+        </a>
+
+        <div class="menu-link-item" id="menu-btn-admin">
+          <div class="menu-left-content">
+            <svg class="menu-icon-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            <div>
+              <div>System Access</div>
+              <span class="desc">管理者設定</span>
+            </div>
+          </div>
+          <svg class="menu-arrow-svg" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
+        </div>
+
+        <div class="menu-info-box" style="margin-top:6px;">
+          <svg class="menu-info-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+          <div>若歌曲或圖示無法順利載入，點擊上方「Reset Playlist 重新整理」。</div>
+        </div>
+
+        <div class="menu-info-box">
+          <svg class="menu-info-icon" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+          <div>手機點擊「分享」&gt;「加入主畫面」，即可享最佳聆聽體驗。</div>
+        </div>
+
+        <div class="menu-info-box">
+          <svg class="menu-info-icon" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          <div>若歌詞有誤或操作不順，請聯繫 <a class="threads-link" href="https://www.threads.com/@kelly_lee_805" target="_blank" rel="noopener">@kelly_lee_805</a></div>
+        </div>
+
+      </div>
+      <div style="text-align:right; margin-top:14px;">
+        <button class="btn-cancel" id="btn-close-nav">關閉選單</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="admin-mount-point"></div>
+
+  <template id="auth-tpl">
+    <div class="modal-veil" id="auth-modal" style="display:flex;">
+      <div class="modal-inner" style="max-width: 300px; text-align: center;">
+        <h3>System Access</h3>
+        <div class="field-row" style="margin-top: 14px;">
+          <input type="password" id="auth-input" placeholder="請輸入管理密碼" autocomplete="off">
+        </div>
+        <div style="display:flex; justify-content:center; gap:8px; margin-top:14px;">
+          <button class="btn-cancel" id="btn-auth-close">取消</button>
+          <button class="btn-steel" id="btn-auth-submit">驗證</button>
+        </div>
+      </div>
+    </div>
+  </template>
+
+  <template id="admin-tpl">
+    <div class="modal-veil" id="admin-modal" style="display:flex;">
+      <div class="modal-inner">
+        <h3>歌單與曲目核心管理</h3>
+
+        <div style="display:flex; gap:8px; margin-bottom:14px;">
+          <button class="btn-steel" id="btn-copy-code" style="flex:1; font-size:0.75rem;">📋 複製當前更新程式碼</button>
+          <button class="btn-cancel" id="btn-dl-html" style="font-size:0.75rem;">💾 下載更新 HTML</button>
+        </div>
+
+        <div style="background:#111216; padding:10px; border-radius:6px; border:1px solid #282a35; margin-bottom:12px;">
+          <label style="font-size:0.75rem; color:#a1a1aa; display:flex; justify-content:space-between;">
+            <span>黑膠與封面尺寸縮放</span>
+            <span id="scale-val-lbl">1.0x</span>
+          </label>
+          <input type="range" id="scale-slider" min="0.6" max="1.5" step="0.05" value="1.0" style="width:100%; margin-top:6px;">
+        </div>
+
+        <div style="background:#111216; padding:10px; border-radius:6px; border:1px solid #282a35; margin-bottom:12px;">
+          <label style="font-size:0.78rem; color:#e4e4e7; font-weight:bold;">新增歌單</label>
+          <div style="display:flex; gap:8px; margin-top:6px;">
+            <input type="text" id="admin-new-pl-name" placeholder="歌單名稱...">
+            <button class="btn-steel" id="btn-add-pl">新增</button>
+          </div>
+        </div>
+
+        <div style="background:#111216; padding:12px; border-radius:6px; border:1px solid #282a35; margin-bottom:12px;">
+          <h4 id="form-mode-title" style="color:#fafafa; font-size:0.85rem; margin-bottom:8px;">✦ 新增歌曲</h4>
+          <input type="hidden" id="edit-song-id" value="">
+
+          <div class="preview-card-box">
+            <div class="preview-cover-thumb" id="preview-box-thumb"></div>
+            <div style="flex:1; min-width:0;">
+              <div style="font-size:0.72rem; color:#60a5fa; font-weight:bold;">✦ 即時預覽 (LIVE PREVIEW)</div>
+              <div id="preview-box-title" style="font-size:0.84rem; font-weight:bold; color:#fff; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; margin-top:2px;">歌曲名稱</div>
+              <div id="preview-box-artist" style="font-size:0.72rem; color:#9ca3af;">WINTER</div>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <label>所屬歌單</label>
+            <select id="form-pl-target"></select>
+          </div>
+          <div class="field-row">
+            <label>歌曲名稱</label>
+            <input type="text" id="form-song-title" placeholder="例如：Lips">
+          </div>
+          <div class="field-row">
+            <label>演唱者 / 專輯名稱</label>
+            <input type="text" id="form-song-artist" placeholder="WINTER" value="WINTER">
+          </div>
+          <div class="field-row">
+            <label>音訊來源 (本機檔名或 GitHub 網址)</label>
+            <input type="text" id="form-song-source" placeholder="如：lips (online-audio-converter.com).mp3">
+          </div>
+          <div class="field-row">
+            <label style="display:flex; justify-content:space-between;">
+              <span>音量增益調整 (Volume Gain)</span>
+              <span id="form-vol-lbl">1.00x</span>
+            </label>
+            <input type="range" id="form-song-vol" min="0.3" max="1.0" step="0.05" value="1.0" style="width:100%; margin-top:4px;">
+          </div>
+
+          <div class="field-row">
+            <label>專輯封面 (正面)</label>
+            <input type="text" id="form-song-cover" placeholder="貼上圖片網址（自動轉直連）">
+            <div style="margin-top:6px; display:flex; align-items:center; gap:8px;">
+              <input type="file" id="local-img-picker" accept="image/*" style="display:none;">
+              <button type="button" class="btn-cancel" id="btn-pick-img" style="font-size:0.72rem;">📁 從手機圖庫挑選正面</button>
+              <span id="img-picker-status" style="font-size:0.72rem; color:#71717a;"></span>
+            </div>
+          </div>
+
+          <div style="background:#171822; padding:10px; border-radius:6px; border:1px solid #282a3c; margin-bottom:12px;">
+            <div style="font-size:0.75rem; color:#e4e4e7; font-weight:bold; margin-bottom:8px;">🖼️ 封面照片尺寸與位置微調</div>
+            
+            <div class="field-row" style="margin-bottom:8px;">
+              <label style="display:flex; justify-content:space-between;">
+                <span>圖片縮放倍率 (Scale)</span>
+                <span id="lbl-img-scale">1.00x</span>
+              </label>
+              <input type="range" id="form-img-scale" min="0.6" max="2.5" step="0.05" value="1.0">
+            </div>
+
+            <div class="field-row" style="margin-bottom:8px;">
+              <label style="display:flex; justify-content:space-between;">
+                <span>水平位置移動 (Offset X)</span>
+                <span id="lbl-img-ox">0%</span>
+              </label>
+              <input type="range" id="form-img-ox" min="-0.5" max="0.5" step="0.02" value="0.0">
+            </div>
+
+            <div class="field-row" style="margin-bottom:0;">
+              <label style="display:flex; justify-content:space-between;">
+                <span>垂直位置移動 (Offset Y)</span>
+                <span id="lbl-img-oy">0%</span>
+              </label>
+              <input type="range" id="form-img-oy" min="-0.5" max="0.5" step="0.02" value="0.0">
+            </div>
+          </div>
+
+          <div class="field-row">
+            <label>黑膠中央圓形貼標 (留空則預設同正面封面)</label>
+            <input type="text" id="form-song-label-img" placeholder="留空則預設跟正面相同">
+            <div style="margin-top:6px; display:flex; align-items:center; gap:8px;">
+              <input type="file" id="local-label-img-picker" accept="image/*" style="display:none;">
+              <button type="button" class="btn-cancel" id="btn-pick-label-img" style="font-size:0.72rem;">📁 從手機圖庫挑選貼標</button>
+              <span id="label-img-picker-status" style="font-size:0.72rem; color:#71717a;"></span>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <label>專輯外殼 (背面，留空則預設同正面)</label>
+            <input type="text" id="form-song-back-cover" placeholder="留空則預設跟正面相同">
+            <div style="margin-top:6px; display:flex; align-items:center; gap:8px;">
+              <input type="file" id="local-back-img-picker" accept="image/*" style="display:none;">
+              <button type="button" class="btn-cancel" id="btn-pick-back-img" style="font-size:0.72rem;">📁 從手機圖庫挑選背面</button>
+              <span id="back-img-picker-status" style="font-size:0.72rem; color:#71717a;"></span>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <label>動態歌詞 (支援 [分:秒.毫秒] 與下一行中文翻譯)</label>
+            <textarea id="form-song-lyrics" rows="6" placeholder="[00:12.21]原語歌詞&#10;中文翻譯&#10;[00:18.70]第二句原語&#10;第二句中文"></textarea>
+          </div>
+
+          <div style="display:flex; gap:8px; margin-top:8px;">
+            <button class="btn-steel" id="btn-save-song" style="flex:1;">儲存歌曲</button>
+            <button class="btn-cancel" id="btn-cancel-edit" style="display:none;">取消編輯</button>
+          </div>
+        </div>
+
+        <div>
+          <label style="font-size:0.75rem; color:#71717a; margin-bottom:6px; display:block;">歌單與歌曲排序管理</label>
+          <div id="admin-tree-view"></div>
+        </div>
+
+        <div style="text-align:right; margin-top:14px;">
+          <button class="btn-cancel" id="btn-close-admin">關閉管理後台</button>
+        </div>
+      </div>
+    </div>
+  </template>
+
+  <script type="module">
+    let THREE;
+    try {
+      THREE = await import('https://unpkg.com/three@0.160.0/build/three.module.js');
+    } catch (e) {
+      THREE = await import('./three.module.js');
+    }
+
+    // 動態同步視窗高度（相容舊版 iMac Safari 與 iOS Safari，取代不支援的 100dvh）
+    function syncAppHeight() {
+      const vh = window.innerHeight || document.documentElement.clientHeight;
+      document.documentElement.style.setProperty('--app-height', vh + 'px');
+    }
+    syncAppHeight();
+    window.addEventListener('resize', syncAppHeight);
+    window.addEventListener('orientationchange', () => setTimeout(syncAppHeight, 120));
+
+    window.addEventListener('click', (e) => {
+      const targetA = e.target.closest('a');
+      if (targetA && targetA.href) {
+        if (targetA.href.includes('melon.com') || targetA.href.includes('ticket.melon')) {
+          e.preventDefault();
+          e.stopPropagation();
+        }
+      }
+    }, true);
+
+    const BASE_REPO_URL = "https://raw.githubusercontent.com/u11150003-arch/WINTER-PLAYLIST/main/";
+    const CD_PROJECT_BASE = "https://u11150003-arch.github.io/winter-cd-player/";
+
+    function isOfflineMode() {
+      return window.location.protocol === 'file:' || (typeof navigator !== 'undefined' && navigator.onLine === false);
+    }
+
+    if (isOfflineMode()) {
+      const dLink = document.getElementById('nav-link-desktop');
+      const pLink = document.getElementById('nav-link-photobooth');
+      const wLink = document.getElementById('nav-link-wildwest');
+      if (dLink) dLink.href = '../2027-winter-bday-desktop/index.html';
+      if (pLink) pLink.href = '../happy-winter-photobooth/index.html';
+      if (wLink) wLink.href = '../winter-wildwest/index.html';
+    }
+
+    function parseLrc(txt) {
+      if (!txt) return [];
+      const lines = txt.split('\n');
+      const result = [];
+      let currentItem = null;
+
+      for (let i = 0; i < lines.length; i++) {
+        const line = lines[i].trim();
+        if (!line) continue;
+        const m = line.match(/\[(\d+):(\d+(?:\.\d+)?)\]\s*(.*)/);
+        if (m) {
+          if (currentItem) result.push(currentItem);
+          const t = parseInt(m[1]) * 60 + parseFloat(m[2]);
+          currentItem = { time: t, text: m[3] || '', trans: '' };
+        } else if (currentItem && !currentItem.trans) {
+          currentItem.trans = line;
+        }
+      }
+      if (currentItem) result.push(currentItem);
+      return result.sort((a,b) => a.time - b.time);
+    }
+
+    function formatLrcTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = (sec % 60).toFixed(2);
+      return `[${String(m).padStart(2,'0')}:${String(s).padStart(5,'0')}]`;
+    }
+
+    const LIPS_LRC_TEXT = `[00:12.21]오늘따라 건조한 느낌
+今天格外感到乏味
+[00:18.70]목소리 쉽게 나오질 않아
+聲音不容易發出
+[00:27.10]한참을 못 했던 말 너무 많은데
+有太多話，藏在心底許久
+[00:34.81]내 말 잘 안 들릴까 봐 겁나
+害怕聽不清我說的話
+[00:41.99]긴 긴 시간이 지나간 사이
+漫長歲月流逝之間
+[00:49.65]여전히 내 맘은 그댈 향하고
+我的心依然朝向你
+[00:56.55]늦은 건 아니라고 말해줘요
+請告訴我，現在還不算太晚
+[01:04.54]숨이 차고 조금은 떨리는데
+有些喘不過氣，聲音也微微顫抖
+[01:08.47]오랜만이라 이 고백
+這份久違的告白
+[01:12.19]I love you
+我愛你
+[01:14.86]완벽한 타이밍 아니라도
+即使時機不夠完美
+[01:19.64]눈 돌리지 말고 내 입모양을 봐, babe
+別移開視線，看著我的唇形，親愛的
+[01:25.96]귀 기울여 듣지 말고
+不必費力傾聽
+[01:30.47]그냥 내 입술을 읽어봐
+只要讀懂我的唇語
+[01:34.72]아주 천천히 말해줄게
+我會放慢語速，慢慢告訴你
+[01:46.10]긴 긴 여정이 지나간 사이
+漫長的旅程已過
+[01:53.54]속에서만 매일 표현 못 하고
+那些心意，日復一日只藏在心底，始終無法表達
+[02:00.18]그대도 같은 맘이라 해줘요
+請告訴我，你也懷著同樣的心情
+[02:06.29]입이 말라 전보다 떨리는데
+嘴唇乾澀，心情也比以往更加緊張
+[02:12.39]오랜만이라 이 고백
+這份久違的告白
+[02:16.06]I love you
+我愛你
+[02:18.73]완벽한 타이밍 아니라도
+即使時機不夠完美
+[02:23.52]눈 돌리지 말고 내 입모양을 봐, babe
+別移開目光，看著我的唇形，親愛的
+[02:29.90]귀 기울여 듣지 말고
+不必費力傾聽
+[02:34.14]그냥 내 입술을 읽어봐
+只要讀懂我的唇語
+[02:38.18]아주 천천히 말해줄게
+我會放慢語速，慢慢地
+[02:47.16]말해줄게
+準確地告訴你
+[02:49.82]우린 서로가 동시에 좋아하는
+我們在同一時刻心動
+[02:55.34]어려운 확률 속에
+在微乎其微的機率裡
+[02:59.02]다 들어온 것 같아
+好像一切都在這了
+[03:05.63]밤새워 반복해줄게
+我願徹夜地訴說
+[03:10.40]크게 말 못 하고 조용히
+無法大聲說出口，只能安靜地
+[03:14.11]입가를 촉촉이 하고
+潤濕嘴唇
+[03:17.80]I love you
+我愛你
+[03:20.71]완벽한 타이밍 온 것 같아
+似乎是完美時機
+[03:25.50]진지한 내 표정 내 입모양을 봐, babe
+看著我誠摯的表情和唇形，親愛的
+[03:31.91]두 손으로 귀를 막고
+用雙手摀住耳朵
+[03:35.90]그냥 내 입술을 읽어봐
+只要讀懂我的唇語
+[03:40.15]아주 천천히 말해줄게
+我會放慢語速，慢慢告訴你`;
+
+    const SPARK_LRC_TEXT = `[00:18.15]Woo-Ha
+[00:25.13]Whoo
+[00:32.32]Light up your heart
+點亮你的心
+[00:34.65]So I can see you shining
+讓我看見你閃耀
+[00:39.81]Say what you see
+說出你眼中的景色
+[00:42.22]Try feeling me wherever you go
+無論走到哪裡，都試著感受我的存在
+[00:47.99]Connect to my heart
+與我的心相連
+[00:51.17]I want you to learn
+我想讓你慢慢懂得
+[00:53.17]Every little thing about our love
+關於我們愛情的一點一滴
+[00:56.70]Illuminate the night
+照亮這片夜色
+[00:58.62]Breathe into my soul (Hoo)
+為我的靈魂注入氣息（Hoo）
+[01:03.99]One little Spark is all I need
+我所需要的，只是一點火花
+[01:07.77]A fire burning for something new
+為嶄新的一切燃起的火焰
+[01:11.50]One little Spark and you set me free
+只要一點火花，你便能讓我自由
+[01:14.71]Now one becomes two
+此刻，一化為二
+[01:29.85]Only takes one little Spark
+只需要一點火花
+[01:32.44]And we’re igniting
+我們便就此點燃
+[01:44.10]Come light it up
+來吧，讓一切閃耀
+[01:48.64]Now when the sun goes down
+如今，即使夕陽西沉
+[01:50.62]I’m never in the dark
+我也不再身處黑暗
+[01:52.62]Like a candle, you’re burning bright
+你如燭火般明亮地燃燒
+[01:56.21]You talk like honey
+你的話語甜如蜜糖
+[01:57.76]How you so sweetly reassure
+你溫柔甜蜜的話語，總能讓我安心
+[02:04.94]One little Spark is all I need (All I need)
+我所需要的，只是一點火花（我所需要的）
+[02:08.72]A fire burning for something new (Ooh)
+為嶄新的一切燃起的火焰（Ooh）
+[02:12.50]One little Spark and you set me free
+只要一點火花，你便能讓我自由
+[02:15.48]Now one becomes two
+此刻，一化為二
+[02:30.83]Only takes one little Spark
+只需要一點火花
+[02:33.43]And we’re igniting
+我們便就此點燃
+[02:45.25]Come light it up
+來吧，讓一切閃耀
+[02:50.00]넌 이끌린 대로 더 가까이 와
+順著心中的牽引，再靠近我一些
+[02:55.78]날 느낄 수 있게
+讓我感受到你的存在
+[02:57.94]Feel the Spark with me
+與我一同感受這道火花
+[03:00.26]It will never be dark
+從此不再有黑暗`;
+
+    const BLUE_LRC_TEXT = `[00:12.96]Days go by and I’m not feeling better
+日子一天天過去，我卻始終沒有好轉
+[00:18.55]Coffee’s always bitter if it even has a taste
+咖啡總是苦澀，甚至嚐不出一絲滋味
+[00:24.38]And I know why, so watch me get a haircut
+我知道為什麼，就看著我剪去一頭煩惱
+[00:29.91]I know every shortcut to avoid the pain
+我熟知每一條逃避痛苦的捷徑
+[00:34.16]So I don’t have to feel what I need to feel
+只為了不去面對那些本該感受的情緒
+[00:36.78]I keep running from myself
+我始終在逃避自己
+[00:39.93]I don’t have to feel what I need to feel
+只要不去感受，就不必面對那些情緒
+[00:42.28]I keep running from myself
+我一次次逃離自己
+[00:44.90]But there’s just no moving mountains, you’re bound to lose (You’re bound to lose)
+有些高山終究無法繞過，逃避只會讓你注定失敗
+[00:51.54]Gotta let the rain pour down to see the blue (To see the blue)
+唯有讓大雨落下，才能看見蔚藍
+[00:57.14]No point in walking around it if you wanna get out
+若想真正走出去，繞著困境打轉毫無意義
+[01:01.66]You gotta go through, you gotta go through
+你必須穿越，你必須面對
+[01:07.23]You gotta go through, you gotta go through
+你必須穿越，你必須面對
+[01:15.19]Fake a smile, 난 웃어야만 했고
+強顏歡笑，我只能逼自己笑著
+[01:20.78]떨리는 숨은 삼켜내 들키지 않도록
+將顫抖的呼吸吞回去，不讓任何人察覺
+[01:26.34]Stuck in blue, 언젠간 지나겠지
+困在憂鬱之中，總有一天會過去吧
+[01:32.18]Force a little patience but I stay in bed
+勉強自己再多一點耐心，卻依然躺在床上
+[01:35.92]So I don’t have to feel what I need to feel
+只為了不去面對那些本該感受的情緒
+[01:38.53]I keep running from myself
+我始終在逃避自己
+[01:41.93]I don’t have to feel what I need to feel
+只要不去感受，就不必面對那些情緒
+[01:44.29]I keep running from myself
+我一次次逃離自己
+[01:46.91]But there’s just no moving mountains, you’re bound to lose (You’re bound to lose)
+有些高山終究無法繞過，逃避只會讓你注定失敗
+[01:53.52]Gotta let the rain pour down to see the blue (To see the blue)
+唯有讓大雨落下，才能看見蔚藍
+[01:59.36]No point in walking around it if you wanna get out
+若想真正走出去，繞著困境打轉毫無意義
+[02:03.62]You gotta go through, you gotta go through
+你必須穿越，你必須面對
+[02:09.46]You gotta go through, you gotta go through
+你必須穿越，你必須面對
+[02:15.03]Yeah, you gotta go, you gotta go
+是啊，你得向前走，不能停在原地
+[02:18.19]You gotta go through
+你必須面對
+[02:21.07]You gotta go, you gotta go
+你得繼續走，不能就此停下
+[02:23.99]You gotta go through
+你必須面對
+[02:26.66]I keep walking, 여전히 겨울에 잠겨
+我仍不停走著，卻依舊深陷寒冬
+[02:31.17]It’s too tight to breathe
+胸口像被緊緊束住，連呼吸都困難
+[02:32.44]But I’ve been holding back my cries (Cries)
+可我始終強忍著淚水，不讓哭聲洩漏
+[02:35.56]That’s why I can’t sleep at night (At night, at night)
+所以每到夜裡，我始終無法入睡
+[02:41.69]It’s just no moving mountains, you’re bound to lose
+有些高山終究無法繞過，逃避只會讓你注定失敗
+[02:47.21]Gotta let the rain pour down to see the blue
+唯有讓大雨落下，才能看見蔚藍
+[02:52.98]No point in walking around it if you wanna get out (Oh)
+若想真正走出去，繞著困境打轉毫無意義
+[02:57.42]You gotta go through, you gotta go through
+你必須穿越，你必須面對
+[03:02.99]You gotta go through, you gotta go through
+你必須穿越，你必須面對
+[03:08.71]Yeah, you gotta go, you gotta go (You gotta go through)
+是啊，你得向前走，不能停下（你必須穿越）
+[03:11.85]You gotta go through (You gotta go through)
+你必須走過這一切（你必須面對）
+[03:14.71]You gotta go, you gotta go (You gotta go through)
+你得繼續走，不能就此停下（你必須穿越）
+[03:17.55]You gotta go through (You gotta go through)
+你必須穿越（你必須面對）
+[03:20.17]Yeah, you gotta go, you gotta go
+是啊，你得向前走，不能停在原地
+[03:23.03]You gotta go through
+你必須面對`;
+
+    const SADDLE_LRC_TEXT = `[00:00.20]Oh-oh, oh-oh, oh-oh, oh-oh
+[00:03.00]Oh-oh, oh-oh, oh-oh, oh-oh-oh (Ah)
+[00:05.76]Oh-oh, oh-oh, oh-oh, oh-oh
+[00:08.22]Oh-oh, oh-oh, oh-oh, oh-oh-oh (Yeah, ah)
+[00:11.05]Watch me, if you see something that you like
+看著我，若我恰好是你心之所向
+[00:15.17]Oh, I like how you want me
+我喜歡你為我心動的模樣
+[00:17.76]Heavy on the heat when we hit the lights (Participate)
+燈光亮起，曖昧便在熱度之中蔓延
+[00:21.21]Warning
+警告
+[00:22.98]When I play, no, I don't play nice
+這場遊戲一旦開始，我從不手下留情
+[00:25.44]Boy, I wanna see you risk it all (Participate)
+我要看你是否有膽量，為我孤注一擲
+[00:31.81]You’re my man for the moment
+此刻，你是我欽定的人選
+[00:34.59]Are you man enough to hold it down? (Ho-hold it down, hold it down; Ah)
+你有沒有足夠的膽識，接住這場局面？
+[00:42.06]You’re my man for the moment
+此刻，你是我欽定的人選
+[00:44.53]Guess you act like you own it now
+看來，你已經開始展露主場氣勢
+[00:50.94]If you walk it like you talk it, baby, please stand up
+若你真能言出必行，就大方站到我面前
+[00:56.13]If you down and if you with it, baby, we go up (So show me)
+若你心意已決，也敢與我同行，我們便一同登頂
+[01:01.88]You’re grown, we ain’t gonna go home alone
+你我皆已成熟，今夜何必各自歸去
+[01:06.53]So if I like your energy, then the rest is up to me, come saddle up
+若你的氣場正合我意，往後的一切便由我定奪，來吧，準備迎戰
+[01:12.18]Oh-oh, oh-oh, oh-oh, oh-oh
+[01:14.77]Oh-oh, oh-oh, oh-oh, oh-oh-oh (Oh, saddle up)
+準備迎戰
+[01:17.12]Oh-oh, oh-oh, oh-oh, oh-oh
+[01:19.74]Oh-oh, oh-oh, oh-oh (Oh, come saddle up)
+準備迎戰
+[01:22.34]Yeah, I need a man with ice in the big black tee
+我要的是黑色寬版 T 恤下，那份冷冽不羈的氣場
+[01:25.47]Shut it down when he steps out
+一經登場，便足以令全場失色
+[01:27.52]He makes sure that I got everything I need
+我所求的一切，都能被妥善安放
+[01:30.65]He knows it’s me they keep talkin’ about, uh
+對方心知肚明，眾人談論的焦點始終是我
+[01:32.73]Oh, he lovin’ it, he wanna stay with me
+對方沉醉其中，渴望繼續留在我身旁
+[01:35.32]But I had enough, so I move onto the next thing
+可惜熱情已盡，我便轉身奔赴下一場際遇
+[01:37.64]You gotta prove to me, why I should stick with ya
+你得拿出足以讓我留下的理由
+[01:40.51]Boy, if you don’t, yeah, it’s you who’s gonna lose
+若你做不到，最終錯失良機的只會是你
+[01:43.39]You’re my man for the moment (Oh)
+此刻，你是我欽定的人選
+[01:45.77]Are you man enough to hold it down (Oh, I wanna see you hold it down for me; Woah)
+你有沒有本事，為我穩住這場局面
+[01:53.68]You’re my man for the moment (Oh, yeah)
+此刻，你是我欽定的人選
+[01:56.02]Can’t you act like you own it, down (Oh)
+就不能展現出掌控全局的氣勢嗎
+[02:02.33]If you walk it like you talk it, baby, please stand up (Oh)
+若你真能言出必行，就大方站到我面前
+[02:07.58]If you down and if you with it, baby, we go up (Ooh-oh, so show me)
+若你心意已決，也敢與我同行，我們便一同登頂
+[02:13.66]You’re grown, we ain’t gonna go home alone (Ooh)
+你我皆已成熟，今夜何必各自歸去
+[02:17.33]So if I like your energy, then the rest is up to me (Oh), come saddle up
+若你的氣場正合我意，往後的一切便由我定奪，來吧，準備迎戰
+[02:23.62]Give me what I want or get back in line
+給我所要的一切，否則便退回人群之中
+[02:25.65]Show me what you got, better show me that you ride for me
+亮出你的本事，更要讓我看見，你是否願為我挺身而出
+[02:28.75]It just ain’t enough, I’m speaking my mind
+這些還遠遠不夠，我只是在坦然表明心意
+[02:31.08]Keepin’ it a buck with you, what comes next is up to you
+我對你從不拐彎抹角，接下來如何，全憑你的選擇
+[02:33.92]Be careful what you pray for
+許下心願之前，最好先想清楚
+[02:35.98]I’m way more than you can handle, oh-woah
+我的分量，遠非你所能輕易駕馭
+[02:38.84]Boy, saddle up, don’t waste my time
+若要入局，就即刻上場，別再虛耗我的時間
+[02:41.45]Show me what you want, baby, show me that you ride for me, yeah
+讓我看清你的渴望，也讓我知道，你是否願為我赴湯蹈火
+[02:45.88]If you walk it like you talk it, baby, please stand up (Like you talk it, oh, woah-woah-woah)
+若你真能言出必行，就大方站到我面前
+[02:50.86]If you down and if you with it, baby, we go up (Oh, oh, come on, oh-yeah)
+若你心意已決，也敢與我同行，我們便一同登頂
+[02:55.85]So show me, you’re grown, we ain’t gonna go home alone (Oh)
+那就讓我看見你的決心，你我皆已成熟，今夜何必各自歸去
+[03:00.55]So if I like your energy, then the rest is up to me, come saddle up (Woah)
+若你的氣場正合我意，往後的一切便由我定奪，來吧，準備迎戰
+[03:07.13]If you walk it like you talk it, baby, please stand up (Get up, up, here with me, take the reins, buckle up, my baby)
+若你真能言出必行，就大方站到我面前 (起身到我身邊，握緊韁繩、繫好安全帶，親愛的)
+[03:11.31]If you down and if you with it, baby, we go up (I want it, take me, don’t be shy, come and drive me crazy)
+若你心意已決，也敢與我同行，我們便一同登頂 (我渴望這一切，帶我走吧，別害羞，讓我為你瘋狂)
+[03:17.61]You’re grown, we ain’t gonna go home alone (Put your money where your mouth is when you talk, boy)
+你我皆已成熟，今夜何必各自歸去 (既然話說得漂亮，就拿出實際行動來證明，別只會說)
+[03:20.99]So if I like your energy, then the rest is up to me, come saddle up
+若你的氣場正合我意，往後的一切便由我定奪，來吧，準備迎戰
+[03:29.16](Ah)
+[03:36.52]Come saddle up
+來吧，準備迎戰
+[03:37.52]Oh-oh, oh-oh, oh-oh, oh-oh
+[03:40.10]Oh-oh, oh-oh-oh (Ah)
+[03:42.76]Oh-oh, oh-oh, oh-oh, oh-oh
+[03:45.15]Oh-oh, oh-oh, oh-oh
+[03:47.27]Saddle up`;
+
+    const SPEED_OF_SUMMER_LRC_TEXT = `[00:11.45]Ah-ah (hoo)
+[00:21.63]바람이 창을 두드리면
+當微風輕敲車窗
+[00:24.78]라디오 볼륨을 조금 더 올려
+把收音機音量調高一些
+[00:28.58]낮에 남겨둔 걱정들은
+白日裡未解的煩憂
+[00:31.34]도로 위로 흘려보내
+讓它們隨著道路遠去
+[00:35.52]네가 웃던 장면들이
+你微笑的畫面
+[00:39.10]가로등처럼 지나가고
+如路燈般掠過
+[00:42.49]오늘 밤은 어쩐지
+今夜不知為何
+[00:44.83]멀리 가도 될 것 같아
+似乎能走得更遠
+[00:49.58]지도도 없이
+不需要地圖
+[00:51.78]마음 가는 쪽으로
+朝著心之所向
+[00:55.95]이 밤이 우리를
+讓這個夜晚
+[00:58.55]어디든 데려가
+帶著我們去往任何地方
+[01:02.68]달빛 위를 달려가
+奔馳在月光之上
+[01:06.50]여름의 속도로
+乘著夏日的速度
+[01:10.29]지금 이 순간이
+此刻的一瞬間
+[01:13.88]우릴 반짝이게 해
+讓我們閃耀吧
+[01:17.07]노래처럼 흘러가
+如歌聲般流淌
+[01:20.47]창밖의 불빛도
+窗外的燈火
+[01:24.25]이 밤이 끝나도
+即使今夜落幕
+[01:27.83]기억은 계속될 거야
+記憶仍會延續
+[01:34.60]속도를 조금 늦추면
+如果稍稍放慢速度
+[01:37.10]파도 같은 음악 사이
+在如波浪般的樂聲之間
+[01:41.28]말하지 않아도
+即使不必言語
+[01:43.88]같은 생각을 하는 밤
+有着同樣想法的夜晚
+[01:48.66]창문 사이로 스며든
+透過窗戶滲入的
+[01:51.85]따뜻한 공기처럼
+如同溫暖的空氣般
+[01:55.44]어디쯤 와 있는지
+即使不知道身在何處
+[01:57.96]몰라도 괜찮아
+也沒有關係
+[02:02.61]별들이 전부
+所有星辰
+[02:04.73]길 위에 떨어져
+都灑落在道路上
+[02:09.43]우리의 밤을
+將屬於我們的夜晚
+[02:11.62]밝히는 것 같아
+照得明亮
+[02:15.72]달빛 위를 달려가
+奔馳在月光之上
+[02:19.51]여름의 속도로
+乘著夏日的速度
+[02:23.29]지금 이 순간이
+此刻的這一瞬間
+[02:26.88]우릴 반짝이게 해
+讓我們閃耀吧
+[02:30.09]노래처럼 흘러가
+如歌聲般流淌
+[02:33.47]창밖의 불빛도
+窗外的燈火
+[02:37.26]이 밤이 끝나도
+即使今夜落幕
+[02:40.84]기억은 계속될 거야
+這份記憶仍會延續
+[02:45.64]멈추지 마
+別停下腳步
+[02:47.64]이 노래가 끝나도
+即使這首歌結束
+[02:51.42]다시 또
+也會再次
+[02:53.01]새로운 길이 시작돼
+踏上嶄新的旅程
+[02:58.19]우리가 웃던
+那些我們曾一同歡笑的
+[03:01.77]이 여름의 장면들
+夏日片段
+[03:05.10]시간이 지나도
+即使時光流逝
+[03:08.19]빛나게 될 거야
+依然會閃耀如初
+[03:11.50]달빛 위를 달려가
+奔馳在月光之上
+[03:14.99]여름의 속도로
+乘著夏日的速度
+[03:19.00]지금 이 순간이
+此刻的一瞬間
+[03:22.39]우릴 자유롭게 해
+讓我們自由吧
+[03:25.57]손을 들어 외쳐봐
+舉起雙手，盡情呼喊
+[03:28.96]이 밤의 이름을
+喊出這個夜晚的名字
+[03:32.76]여름은 지금
+因為此刻的夏天
+[03:36.35]우리 안에 있으니까
+正存在於我們心中
+[03:43.32]끝나지 마
+請不要結束
+[03:46.77]이 노래처럼
+就像這首歌一樣
+[03:50.30]오늘의 우리가
+此刻的我們
+[03:52.70]내일이 될 때까지
+直到明日那刻`;
+
+    const TIME_WALKING_LRC_TEXT = `[00:00.54]아직도 너의 소리를 듣고
+至今仍能聽見你的聲音
+[00:06.58]아직도 너의 손길을 느껴
+至今仍能感受到你的觸碰
+[00:12.43]오늘도 난 너의 흔적 안에 살았죠
+今天的我，依然活在你留下的痕跡
+[00:24.33]아직도 너의 모습이 보여
+至今仍能看見你的身影
+[00:30.72]아직도 너의 온기를 느껴
+仍能感受到你的溫度
+[00:36.56]오늘도 난 너의 시간 안에 살았죠
+今天的我，依然活在有你的時光
+[00:49.26]길을 지나는 어떤 낯선 이의 모습 속에도
+即使是街上陌生人的身影裡
+[00:55.05]바람을 타고 쓸쓸히 춤추는 저 낙엽 위에도
+隨風孤寂起舞的落葉之上
+[01:01.14]뺨을 스치는 어느 저녁에 그 공기 속에도
+拂面而過的傍晚空氣中
+[01:07.26]내가 보고 듣고 느끼는 모든 것에 니가 있어 그래
+我所看見、聽見、感受到的一切都有你
+[01:14.69]어떤가요 그댄 어떤가요 그댄
+你過得如何？如今的你，還好嗎？
+[01:23.46]당신도 나와 같나요 어떤가요 그댄
+你是否也和我一樣？如今的你，過得如何？
+[01:30.56]지금도 난 너를 느끼죠
+直到現在，我依然能感受到你
+[01:36.67]이렇게 노랠 부르는 지금 이 순간도
+就連此刻唱著這首歌的瞬間
+[01:44.64]난 그대가 보여
+我彷彿仍能看見你
+[01:54.41]내일도 난 너를 보겠죠
+明天的我，依然會看見你
+[02:00.51]내일도 모든 게 오늘 하루와 같겠죠
+明天的一切，還是會和今天相同 
+[02:19.31]길을 지나는 어떤 낯선 이의 모습 속에도
+即使是街上陌生人的身影裡
+[02:25.42]바람을 타고 쓸쓸히 춤추는 저 낙엽 위에도
+在隨風孤寂起舞的落葉之上
+[02:31.00]뺨을 스치는 어느 저녁에 그 공기 속에도
+在輕拂臉頰的傍晚空氣之中
+[02:37.11]내가 보고 듣고 느끼는 모든 것에 니가 있어 그래
+我所看見、聽見、感受到的一切都有你
+[02:44.82]어떤가요 그댄 어떤가요 그댄
+你過得如何？如今的你，還好嗎？
+[02:53.59]당신도 나와 같나요 어떤가요 그댄
+你是否也和我一樣？如今的你，過得如何？
+[03:04.30]길가에 덩그러니 놓여진 저 의자 위에도
+就連路邊孤零零擺放的椅子
+[03:10.11]물을 마시려 무심코 집어든 유리잔 안에도
+無意間拿起，準備喝水的玻璃杯中
+[03:16.21]나를 바라보기 위해 마주한 그 거울 속에도
+為了看著自己，目光投向的鏡子裡
+[03:22.05]귓가에 살며시 내려앉은 음악 속에도 니가 있어
+輕輕落在耳畔的音樂裡，也有你的存在
+[03:29.78]어떡하죠 이젠 어떡하죠 이젠
+如今該怎麼辦？我究竟該怎麼辦？
+[03:38.28]그대는 지웠을 텐
+你大概早已將一切抹去
+[03:41.73]어떡하죠 이젠 우린
+如今的我們，該怎麼辦？
+[03:56.82]어떡하죠 이젠 어떡하죠 이젠
+如今該怎麼辦？往後又該如何是好？
+[04:10.89]그리움의 문을 열고 너의 기억이 날 찾아와
+思念之門開啟，關於你的回憶再次找上
+[04:16.74]자꾸 눈시울이 붉어져 어떡하죠 이젠
+眼眶一次次泛紅，如今我該怎麼辦？
+[04:22.84]그리움의 문을 열고 너의 기억이 날 찾아와
+思念之門開啟，關於你的回憶再次找上
+[04:28.96]자꾸만 가슴이 미어져 어떡하죠 이젠
+心口一次次揪痛，如今我該怎麼辦？
+[04:34.79]그리움의 문을 열고 너의 기억이 날 찾아와
+思念之門開啟，關於你的回憶再次找上
+[04:40.90]자꾸 눈시울이 붉어져 어떡하죠 이젠
+眼眶忍不住泛紅，如今我該怎麼辦？
+[04:47.01]그리움의 문을 열고 너의 기억이 날 찾아와
+思念之門開啟，關於你的回憶再次找上
+[04:52.87]자꾸만 가슴이 미어져 
+心口痛得幾乎碎裂
+[05:02.64]어떡하죠 이젠
+如今我該怎麼辦？
+[05:08.75]어떡하죠 이젠
+我究竟該怎麼辦？`;
+
+    const VOYAGE_LRC_TEXT = `[00:08.15]짙은 어둠 속을 항해하는 너의 바다에
+在幽深黑暗中，航行於你的海上
+[00:13.66]내가 잠시나마 등대가 돼 널 비춰준다면
+若我能暫時化作燈塔，照亮你
+[00:19.16]그 순간만큼은 너도 다시 고개를 들고
+至少在那一刻，你也能再次抬起頭
+[00:24.55]너의 머리 위에 꽃 핀 별들을
+你頭頂綻放的繁星
+[00:28.27]바라볼 수 있지 않을까
+能否看見那些星光呢
+[00:52.95]고단했던 하루의 빛을 쏟아내듯
+彷彿傾瀉出疲憊一日所積攢的光芒般
+[00:58.86]너의 눈물은 어둠 속에서 더 빛나고
+你的淚水在黑暗中更加閃耀
+[01:03.94]움츠러진 어깨에 드리우는 그림자
+落在你聳起肩頭的陰影
+[01:09.31]그건 누군가 너의 날개를 감추기 위해
+或許是有人想將你的翅膀藏起
+[01:14.61]어제 지나온 길 위엔
+昨天走過的路上
+[01:17.21]너의 눈물이 남았고
+仍留著你落下的淚水
+[01:19.99]채 마르기도 전에 너는 다시 걷고 있지만
+淚痕尚未乾透，你便再次踏上旅途
+[01:25.77]언젠간 마주할 그날에
+某天相遇的那一刻
+[01:29.95]넌 오늘을 꼭 기억할 거야
+你一定會記得今天
+[01:35.53]짙은 어둠 속을 항해하는 너의 바다에
+在幽深黑暗中，航行於你的海上
+[01:40.91]내가 잠시나마 등대가 돼 널 비춰준다면
+若我能暫時化作燈塔，照亮你
+[01:46.29]그 순간만큼은 너도 다시 고개를 들고
+至少在那一刻，你也能再次抬起頭
+[01:51.68]너의 머리 위에 꽃 핀 별들을
+你頭頂綻放的繁星
+[01:58.72]바라볼 수 있지 않을까
+能否看見那些星光呢
+[02:01.32]기적은 소리 없이 우릴 찾아오니까
+因為奇蹟總會悄無聲息地找上我們 
+[02:04.04]아직 너의 눈엔 그 모습이 보이지 않아도
+即使此刻你還看不見它的模樣
+[02:09.42]나는 느낄 수 있어 아름답게 피어날
+我卻已能感受到，將綻放得如此美麗 
+[02:15.20]너의 내일 속 환하게 미소 짓는 너를
+在未來的日子裡，看見你綻放燦爛的笑容
+[02:19.97]멀어 보인 꿈들은
+那些看似遙不可及的夢想
+[02:22.76]한 뼘 남은 거리만큼
+其實只剩一步之遙
+[02:25.56]가까워졌단 걸 넌 아직은 몰랐겠지만
+或許你還不知道，自己已離它如此接近
+[02:31.34]하나둘씩 쌓인 너의 시간은
+一點一滴累積的歲月
+[02:35.31]원하는 그곳에 데려갈 거야
+終將帶你抵達心之所向
+[02:38.63](You will fly shining like a star)
+（你將如星辰般閃耀飛翔）
+[02:41.01]짙은 어둠 속을 항해하는 너의 바다에
+在幽深黑暗中，航行於你的海上
+[02:46.19]내가 잠시나마 등대가 돼 널 비춰준다면
+若我能暫時化作燈塔，照亮你
+[02:51.78]그 순간만큼은 너도 다시 고개를 들고
+至少在那一刻，你也能再次抬起頭
+[02:57.15]너의 머리 위에 꽃 핀 별들을
+你頭頂綻放的繁星
+[03:00.94]바라볼 수 있지 않을까
+能否看見那些星光呢
+[03:11.90]비가 내리고 나면
+雨過天晴後
+[03:16.00]끝엔 널 위해 피어난
+盡頭便有為你綻放的
+[03:21.91]무지개가 너를 기다리고 있어
+一道彩虹，正等著你
+[03:24.71]짙은 어둠 속을 항해하는 너의 바다에
+在幽深黑暗中，航行於你的海上
+[03:30.09]내가 잠시나마 등대가 돼 널 비춰준다면
+若我能暫時化作燈塔，照亮你
+[03:35.41]그 순간만큼은 너도 다시 고개를 들고
+至少在那一刻，你也能再次抬起頭
+[03:40.78]너의 머리 위에 꽃 핀 별들을
+你頭頂綻放的繁星
+[03:44.58]바라볼 수 있지 않을까
+能否看見那些星光呢`;
+
+    const FOREVER_LOVE_LRC_TEXT = `[00:15.11]愛你不是因為你的美而已
+[00:21.47]我越來越愛你 每個眼神觸動我的心
+[00:29.17]因為你讓我看見 forever 才瞭解自己
+[00:37.14]未來這些日子 要好好珍惜
+[00:44.31]愛我有些痛苦 有些不公平
+[00:50.70]如果真的愛我 不是理所當然的決定
+[00:58.36]感到你的呼吸在我耳邊 像微風神奇
+[01:06.34]溫柔地安撫我的不安定
+[01:12.76]所以我要每天研究你的笑容
+[01:21.25]Ooh 多麼自然
+[01:31.09]Forever love, forever love
+[01:38.52]我只想用我這一輩子去愛你
+[01:45.45]從今以後你會是所有
+[01:55.29]幸福的理由`;
+
+    const BE_BE_YOUR_LOVE_LRC_TEXT = `[00:10.61]If I could take you away
+如果我能帶你遠走高飛
+[00:17.24]Pretend I was queen
+假裝自己是女王
+[00:23.31]What would you say?
+你會怎麼回答？
+[00:29.15]Would you think I'm unreal?
+你會覺得這一切不切實際嗎？
+[00:36.80]'Cause everybody's got their way I should feel
+因為每個人都認為，我理應有自己的感受方式
+[00:42.87]Everybody's talking how I can't be your love
+所有人都說，我不可能成為你的愛
+[00:47.06]But I want to be your love
+但我依然渴望成為你的愛
+[00:49.96]Want to be your love, for real
+真真切切地，成為你的愛
+[00:54.96]Everybody's talking how I can't be your love
+所有人都說，我不可能成為你的愛
+[00:58.94]But I want to be your love
+但我依然渴望成為你的愛
+[01:02.12]Want to be your love for real
+真真切切地，成為你的愛
+[01:07.68]Want to be your everything
+渴望成為你的一切
+[01:16.14]Everything's falling, and I am included in that
+一切都在崩塌，而我也身陷其中
+[01:26.73]Oh, how I try to be just okay
+噢，我多麼努力，只想讓自己看起來還好
+[01:39.18]Yeah, but all I ever really wanted was a little piece of you
+但我真正想要的，始終只是你的一點點
+[01:46.03]Everybody's talking how I can't be your love
+所有人都說，我不可能成為你的愛
+[01:50.24]But I want to be your love
+但我依然渴望成為你的愛
+[01:53.14]Want to be your love for real
+真真切切地，成為你的愛
+[01:57.94]Everybody's talking how I can't be your love
+所有人都說，我不可能成為你的愛
+[02:01.86]But I want to be your love
+但我依然渴望成為你的愛
+[02:05.00]Want to be your love for real
+真真切切地，成為你的愛
+[02:10.52]Everything will be alright if you just stay the night
+只要你今晚留下，一切都會好起來
+[02:24.87]Please, sir, don't you walk away
+求求你，別就這樣轉身離開
+[02:51.94]Everybody's talking how I can't be your love
+所有人都說，我不可能成為你的愛
+[02:55.87]But I want to be your love
+但我依然渴望成為你的愛
+[02:58.99]Want to be your love for real
+真真切切地，成為你的愛
+[03:04.02]Everybody's talking how I can't be your love
+所有人都說，我不可能成為你的愛
+[03:07.93]But I want to be your love
+但我依然渴望成為你的愛
+[03:11.06]Want to be your love for real
+真真切切地，成為你的愛
+[03:15.81]Everybody's talking how I can't be your love
+所有人都說，我不可能成為你的愛
+[03:20.00]But I want to be your love
+但我依然渴望成為你的愛
+[03:22.85]Want to be your love for real
+真真切切地，成為你的愛
+[03:27.87]Everybody's talking how I can't be your love
+所有人都說，我不可能成為你的愛
+[03:32.06]But I want to be your love
+但我依然渴望成為你的愛
+[03:34.93]Want to be your love for real
+真真切切地，成為你的愛
+[03:41.01]Want to be your love
+成為你的愛`;
+
+    const WHAT_YOU_WONT_DO_LRC_TEXT = `[00:02.60]I guess you wonder where I've been
+想必你也好奇，我這些日子去了哪裡
+[00:08.39]I searched to find a love within
+我曾試著尋覓，找回心中的愛
+[00:14.46]I came back to let you know
+如今我回來，只為讓你知道
+[00:18.99]Got a thing for you and I can't let go
+我對你情有獨鍾，始終無法放手
+[00:25.83]My friends wonder what is wrong with me
+朋友們都不明白，我究竟怎麼了
+[00:30.35]Well, I'm in a daze from your love, you see
+只因你的愛，令我深深沉醉
+[00:37.18]I came back to let you know
+如今我回來，只為讓你知道
+[00:41.70]Got a thing for you and I can't let it go
+我對你情有獨鍾，始終無法割捨
+[00:48.27]Some people go around the world for love
+有些人為了愛，走遍世界各地
+[00:53.01]But they may never find what they dream of
+卻未必能尋得，夢中所求的愛
+[00:58.26]What you won't do, to do for love
+為了愛，有些事是你無論如何也不願做的
+[01:04.30]You've tried everything, but you don't give up
+你試遍所有方法，卻始終不肯放棄
+[01:09.84]In my world, only you
+在我的世界裡，唯有你
+[01:15.92]Make me do for love what I would not do
+讓我為了愛，做出從前不曾做過的事
+[01:22.80]My friends wonder what is wrong with me
+朋友們都不明白，我究竟怎麼了
+[01:27.53]Well, I'm in a daze from your love, you see
+只因你的愛，令我深深沉醉
+[01:34.15]I came back to let you know
+如今我回來，只為讓你知道
+[01:38.88]Got a thing for you, and I can't let go
+我對你情有獨鍾，始終無法放手
+[01:45.76]And though I only want the best, it's true
+我確實只盼一切都能盡善盡美
+[01:49.96]I can't believe the things I do for you
+卻連自己都難以置信，竟為你做到如此
+[01:55.23]What you won't do, do for love
+為了愛，有些事是你原本不願去做的
+[02:01.58]You've tried everything, but you won't give up
+你試遍所有方法，卻依然不願放棄
+[02:07.41]In my world, only you
+在我的世界裡，唯有你
+[02:13.20]Make me do for love what I would not do
+讓我為了愛，做出從前不曾做過的事
+[02:18.99]Make me do for love what I would not do
+讓我為了愛，做出從前不曾做過的事
+[02:24.54]Make me do for love what I would not do
+讓我為了愛，做出從前不曾做過的事`;
+
+    const YUKON_LRC_TEXT = `[00:00.45]In the city, uh, remember you used to drive a Yukon
+在這座城市裡，還記得你從前總開著 Yukon(GMC豪華SUV車款)嗎？
+[00:05.15]I'd pick up whenever you called
+每當你來電，我總會接起
+[00:07.76]In the parkin' lot in Tucson, like, "Uh, are you with me?"
+在圖森的停車場裡，你彷彿問著：「你會陪在我身邊嗎？」
+[00:12.81]In the Phantom with the roof gone, I pull up like Jimmy Neutron
+我開著敞篷的 Phantom(勞斯萊斯幻影) 現身，如同 Jimmy Neutron(動畫主角-天才小子吉米)般引人注目
+[00:17.84]I can help you get a move on, like U-Haul, and I know
+我能助你踏上新的旅程，就像 U-Haul(搬家與貨車租賃公司)般替你打點一切，而我明白
+[00:22.83]Uh, you like to go slow, but we could go faster, tell me the password
+你喜歡循序漸進，但我們也能加快腳步，告訴我那句暗號
+[00:30.53]Slide city, slide city, you know what that means, uh
+悄然來去，悄然穿梭，你明白其中的意思
+[00:35.58]I'm coming up on you quickly, mm, I'll bring nice things, uh
+我正迅速向你靠近，也會為你帶來美好的事物
+[00:40.62]Slide city, slide, plenty other men tryna get in the bed
+悄然來去，悄然靠近，還有許多人試圖與你共度一夜
+[00:45.69]So when it gets lost and sick, I know it's gonna make you beg
+所以當一切失控、令人難以承受時，我知道你終究會開口挽留
+[00:50.73]What would I do (What would I do?), if I didn't love you, babe?
+如果我不愛你，我又該如何是好？
+[00:55.78]What would I do if I didn't lock you, babe?
+如果我沒有認定你、與你相守，我又該如何是好？
+[01:00.83]What would I do (What would I do?), if I didn't love you?
+如果我不愛你，我又該如何是好？
+[01:11.98]Just wanna be the one to give you what you want
+我只想成為那個能給你所求之物的人
+[01:17.02]I could put you in the Yves Saint Laurent
+我能讓你身著 YSL
+[01:19.31]Riding around town with your hair down, uh (True)
+讓你披散著長髮，在城裡自在兜風
+[01:22.50]I know you like it when I tell you what you want
+我知道，你喜歡聽我說出那些合你心意的話
+[01:25.34]Give you back what you done and what you want
+你曾為我付出的一切，我都會回報，也會給你所渴望的
+[01:27.71]I can tell your friends if you don't want them, uh, uh
+若你不想讓朋友知道，我也能替你保守秘密
+[01:33.17]Uh, you like to go slow, but we could go faster, tell me the password (Uh)
+你喜歡循序漸進，但我們也能加快腳步，告訴我那句暗號
+[01:41.29]Slide city, slide city, you know what that means, uh
+悄然來去，悄然穿梭，你明白其中的意思
+[01:46.07]I'm coming up on you quickly, mm, I'll bring nice things, uh (Yeah, baby, I'll bring nice things)
+我正迅速向你靠近，也會為你帶來美好的事物（是的，親愛的，我會帶來美好的一切）
+[01:51.52]Slide city, slide, plenty other men tryna get in the bed
+悄然來去，悄然靠近，還有許多人試圖與你共度一夜
+[01:56.19]So when it gets lost and sick, I know it's gonna make you beg
+所以當一切失控、令人難以承受時，我知道你終究會開口挽留
+[02:01.66]What would I do, uh, if I didn't love you, babe?
+如果我不愛你，我又該如何是好？
+[02:06.31]What would I do if I didn't lock you, babe?
+如果我沒有認定你、與你相守，我又該如何是好？
+[02:11.76]What would I do (What would I do?), if I didn't love you? (What would I, what would I do?)
+如果我不愛你，我又該如何是好？`;
+
+    const GEOTJITMAL_LRC_TEXT = `[00:12.20]다시 돌아올 거라고 했잖아
+不是說會回來嗎
+[00:17.71]잠깐이면 될 거라고 했잖아
+不是只要等一會兒嗎
+[00:23.29]여기 서 있으라 말했었잖아
+不是讓我在這裡等待嗎
+[00:27.67]거짓말 거짓말 거짓말
+謊言，謊言，全都是謊言
+[00:34.64]물끄러미 선 채 해가 저물고
+茫然地站到日暮
+[00:40.22]웅크리고 앉아 밤이 깊어도
+蜷縮坐著，直到夜色深沉
+[00:45.81]결국 너는 나타나지 않잖아
+結果，你終究沒有出現
+[00:54.98]우우 그대만을 하염없이 기다렸는데
+茫然地等待著你
+[01:06.27]우우 그대 말을 철석같이 믿었었는데
+深信不疑地相信你的話
+[01:17.43]우우우우우 찬 바람에 길은 얼어붙고
+道路在寒風中逐漸冰封
+[01:28.58]우우우우우 나도 새하얗게 얼어버렸네
+我也凍得發白
+[01:44.30]내겐 잘못이 없다고 했잖아
+不是說我沒有做錯嗎
+[01:50.08]나는 좋은 사람이라 했잖아
+不是說我是個好人嗎
+[01:55.25]상처까지 안아준다 했잖아
+你不是說過，連我的傷口也會一併擁抱嗎
+[02:06.77]다시 나는 홀로 남겨진 거고
+我又再次獨自被留下
+[02:12.19]모든 추억들은 버리는 거고
+拋棄所有的回憶
+[02:17.85]역시 나는 자격이 없는 거지
+果然我還是沒有資格吧
+[02:27.17]우우 그대만을 하염없이 기다렸는데
+茫然地等待著你
+[02:38.32]우우 그대 말을 철석같이 믿었었는데
+深信不疑地相信你的話
+[02:49.50]우우우우우 찬 바람에 길은 얼어붙고
+道路在寒風中逐漸冰封
+[03:00.67]우우우우우 나도 새하얗게 얼어버렸네
+我也凍得發白
+[03:31.36]우우
+嗚...
+[03:45.70]우우 철석같이 믿었었는데
+我曾深信不疑地相信你的話
+[03:53.85]우우우우우
+嗚...
+[04:11.16]거짓말 거짓말 거짓말
+謊言，謊言，全都是謊言`;
+
+    const ONLY_WANNA_GIVE_IT_LRC_TEXT = `[00:10.10]Thought you were just another Romeo
+原以為你不過是另一個羅密歐
+[00:14.82]The shoe you pass by in the store window
+就像商店櫥窗擦肩而過的那雙鞋
+[00:18.71]But soon as I got home I wish I'd bought you instead
+可一回到家，我便後悔當時沒有選擇你
+[00:23.94]I got it bad, I'll take the black, take the navy and red
+我已深陷其中，黑色、藏青與紅色，我全都想要
+[00:28.99]No other man has ever ever had quite this effect
+從未有人能像你這樣，令我如此心動
+[00:33.42]I sleep alone 'cause there's no room in my bed for any other lover
+我仍獨自入眠，因為我的床再也容不下其他戀人
+[00:40.50]With no gun to my head
+我並非受人脅迫
+[00:42.77]Your kisses hold me hostage and I don't wanna stop it
+你的吻將我俘虜，而我甘願沉溺其中
+[00:48.60]'Cause I only wanna give it to you
+因為我只想將一切都給你
+[00:52.69]And I want you more than a new pair of shoes
+對你的渴望，甚至勝過一雙嶄新的鞋
+[00:58.56]I only wanna give it to you
+我只想將一切都給你
+[01:02.16]And I sure do hope that you feel like I do
+我真心盼望，你也有著與我相同的心意
+[01:08.79]I came before this digital ocean
+在這片數位洪流席捲一切之前，我便已存在
+[01:13.18]Where folks only move in digital motion
+人們如今只在數位世界裡來去穿梭
+[01:18.06]But you're so classic I want you more than my Adidas
+但你如此經典，令我對你的渴望甚至勝過我的愛迪達
+[01:22.84]All the bees are gettin' at you 'cause your honey is sweeter
+蜜蜂都向你飛去，只因你的甜美更勝蜜糖
+[01:27.93]I need ya, with no gun to my head
+我需要你，這並非出於任何脅迫
+[01:31.65]Your kisses hold me hostage and I don't wanna stop it
+你的吻將我俘虜，而我甘願沉溺其中
+[01:37.51]'Cause I only wanna give it to you
+因為我只想將一切都給你
+[01:41.86]And I want you more than a new pair of shoes
+對你的渴望，甚至勝過一雙嶄新的鞋
+[01:47.53]I only wanna give it to you
+我只想將一切都給你
+[01:51.50]And I sure do hope that you feel like I do
+我真心盼望，你也有著與我相同的心意
+[01:56.78]I said I only wanna give it to you
+我說過，我只想將一切都給你
+[02:01.29]And I want you more than a new pair of shoes
+對你的渴望，甚至勝過一雙嶄新的鞋
+[02:06.25]I, I, I wanna give it to you
+我只想，只想將一切都給你
+[02:11.40]And I sure do hope that you feel like I do
+我真心盼望，你也有著與我相同的心意
+[02:31.82]I like, I like, I like that y'all, I like that y'all
+我喜歡，我真的喜歡這一切，我就是如此著迷`;
+
+    const TWO_ONE_LRC_TEXT = `[00:15.53]I missed your 21st birthday
+我錯過了你二十一歲的生日
+[00:18.12]I've been up at home
+那晚我獨自在家，徹夜未眠
+[00:19.88]Almost tried to call you, don't know if I should
+幾乎忍不住想打給你，卻不知是否該這麼做
+[00:23.52]Hate to picture you half-drunk happy
+不願想像你微醺著，滿心歡喜的模樣
+[00:27.49]Hate to think you went out without me
+也不願去想，你已能獨自赴約，不再有我陪伴
+[00:31.75]I'm sorry if you blame me, if I were you, I would
+若你因此責怪我，我很抱歉；換作是我，想必也會如此
+[00:36.01]Thought you'd see it coming, but you never could
+我以為你早該有所察覺，沒想到你始終毫無預料
+[00:39.62]I still haven't heard from your family
+至今，我仍未收到你家人的消息
+[00:43.61]But you said your mom always loved me
+但你曾說過，你的母親一直都很喜歡我
+[00:49.34]Sometimes I go blurry-eyed
+有時，淚水會模糊我的視線
+[00:53.32]Small talk and you tell me that you're on fire
+我們閒聊幾句，你說自己最近正意氣風發
+[00:57.56]Lights on and it's black and white, I couldn't stay forever
+燈光亮起，世界只剩黑白分明，我終究無法永遠停留
+[01:04.21]I see the look in your eye and I'm biting my tongue
+望見你眼中的神情，我只能將滿腹的話咽回心底
+[01:08.46]You'll be the love of my life when I was young
+你會是我年少時，生命中最深刻的愛
+[01:12.17]When the night is over
+當夜色散盡
+[01:15.18]Don't call me up, I'm already under
+別再打給我，那時我早已沉沉睡去
+[01:19.16]I get a little bit alone sometimes and I miss you again
+偶爾感到些許孤單，對你的思念便再次湧現
+[01:24.21]I'll be the love of your life inside your head
+我會留在你的記憶裡，成為你心中曾經最愛的人
+[01:28.20]When the night is over
+當夜色散盡
+[01:31.15]Don't call me up, I'm already under
+別再打給我，我依舊為失去你而心痛 
+[01:35.94]Audrey said she saw you out past twelve o'clock
+Audre 說，她看見你在午夜十二點後仍在外頭
+[01:39.94]Just because you're hurting doesn't mean I'm not
+你會痛苦，不代表我就不曾受傷
+[01:43.41]If it doesn't go away by the time I turn thirty
+如果等我年滿三十，這份傷痛仍未消散
+[01:48.18]I made a mistake and I'll tell you I'm sorry
+那就表示我犯了錯，而我會親口向你道歉
+[01:50.91]"Sorry"
+「對不起」
+[01:53.31]Sometimes I go blurry-eyed
+有時，淚水會模糊我的視線
+[01:57.37]Small talk and you tell me that you're on fire
+我們閒聊幾句，你說自己最近正意氣風發
+[02:01.35]Lights on and it's black and white, I couldn't stay forever
+燈光亮起，世界只剩黑白分明，我終究無法永遠停留
+[02:08.19]I see the look in your eye and I'm biting my tongue
+望見你眼中的神情，我只能將滿腹的話咽回心底
+[02:12.17]You'll be the love of my life when I was young
+你會是我年少時，生命中最深刻的愛
+[02:16.15]When the night is over
+當夜色散盡
+[02:19.08]Don't call me up, I'm already under
+別再打給我，那時我早已沉沉睡去
+[02:23.33]I get a little bit alone sometimes and I miss you again
+偶爾感到些許孤單，對你的思念便再次湧現
+[02:28.12]I'll be the love of your life inside your head
+我會留在你的記憶裡，成為你心中曾經最愛的人
+[02:32.28]When the night is over
+當夜色散盡
+[02:35.48]Don't call me up, I'm already under
+別再打給我，我依舊為失去你而心痛`;
+
+    const IMPERFECT_FOR_YOU_LRC_TEXT = `[00:04.17]My boy, come take my hand
+親愛的，來牽起我的手
+[00:08.43]Throw your guitar and your clothes in the back seat
+把吉他和衣物放進後座
+[00:13.69]My love, they don't understand
+親愛的，他們不會明白
+[00:17.85]But I'll hold your hurt in the box here beside me
+但我會將你的傷痛收進盒中，放在身旁珍藏
+[00:23.87]How could we know
+我們怎會料到
+[00:26.17]We'd rearrange all the cosmos? Mm
+我們竟會讓彼此的世界徹底改變
+[00:33.27]We crashed, and we burned
+我們曾經歷碰撞，也曾遍體鱗傷
+[00:35.55]Now I just can't go where you don't go
+如今，沒有你的地方，我已無法獨自前往
+[00:40.20]And usually, I'm
+而平日的我
+[00:43.40]Fucked up, anxious, too much
+總是狼狽不堪、焦慮不安，情緒過於強烈
+[00:47.10]But I'll love you like you need me to
+但我會視你所需的真心愛你
+[00:51.02]Imperfect for you
+如此完美的適合你
+[00:53.14]Messy, completely distressed
+一團混亂，滿心不安
+[00:57.02]But I'm not like that since I met you
+但自從遇見你，我便不再如從前那般
+[01:00.66]Imperfect for you
+我並不完美，卻是為你而生的契合
+[01:03.52]Let's go tonight
+今晚就讓我們出發
+[01:05.82]'Cause there's just a few seconds left 'til tomorrow
+因為距離明天，只剩下短短幾秒
+[01:11.40]We have all that we need
+我們已擁有所需的一切
+[01:15.65]Let's leave our baggage and wine at the table (Mm), mm
+就把行囊與酒留在桌上，別再帶走
+[01:21.51]How could we know
+我們怎會料到
+[01:23.54]That this was a happy disaster? (Happy disaster) Mm (Mm)
+這場混亂，竟也能成為幸福的意外？
+[01:30.44]I'm glad we crashed and burned (We crashed and burned)
+我很慶幸，我們曾經歷碰撞，也曾遍體鱗傷
+[01:33.00]I'll never forget when you told me
+我永遠不會忘記，你曾對我說
+[01:37.78]You said, "Usually, I'm"
+你說：「平日的我」
+[01:41.16]Fucked up, anxious, too much
+總是狼狽不堪、焦慮不安，情緒也過於強烈
+[01:44.55]But I'll love you like you need me to
+但我會視你所需的真心愛你
+[01:48.74]Imperfect for you
+如此完美的適合你
+[01:50.55]Messy, completely distressed
+一團混亂，滿心不安
+[01:54.76]But I'm not like that since I met you
+但自從遇見你，我便不再如從前那般
+[01:59.24]Mm, how could we know
+我們怎會料到
+[02:02.42]We'd make the bad stuff delightful? Mm
+我們竟能讓那些糟糕的事，也有了美好的意義
+[02:08.74]I'm glad we crashed and burned
+我很慶幸，我們曾經歷碰撞，也曾遍體鱗傷
+[02:11.66]I know we'll be there for each other
+我知道，無論何時，我們都會陪伴彼此
+[02:16.35]When we're feeling
+當我們再次感到
+[02:19.43]Fucked up, anxious, too much
+狼狽不堪、焦慮不安，情緒難以平復
+[02:22.89]But I'll love you like you need me to
+但我會視你所需的真心愛你
+[02:26.87]Imperfect for you
+我是你的完美人選 
+[02:29.00]Messy, completely distressed
+一團混亂，滿心不安
+[02:32.98]But I'm not like that since I met you
+但自從遇見你，我便不再如從前那般
+[02:36.70]Imperfect for you
+我並不完美，卻是為你而生的契合
+[02:38.56]Fucked up, anxious, too much
+狼狽不堪、焦慮不安，情緒也過於強烈
+[02:42.16]Like you need me to (Like you need me to)
+就像你所需要的那樣
+[02:46.31]Imperfect for you
+如此完美的適合你
+[02:48.31]Messy, completely distressed
+一團混亂，滿心不安
+[02:52.68]Not like that since I met you
+自從遇見你，我便不再如從前那般
+[02:56.02]Imperfect for you
+我並不完美，卻是為你而生的契合`;
+
+    const BLUE_BLUES_LRC_TEXT = `[00:12.54]Days go by and I’m not feeling better
+日子一天天過去，我卻始終沒有好轉
+[00:18.32]Coffee’s always bitter if it even has a taste
+咖啡總是苦澀，甚至嚐不出一絲滋味
+[00:23.90]And I know why, so watch me get a haircut
+我知道為什麼，就看著我剪去一頭煩惱
+[00:29.65]I know every shortcut to avoid the pain
+我熟知每一條逃避痛苦的捷徑
+[00:33.52]So I don’t have to feel what I need to feel
+只為了不去面對那些本該感受的情緒
+[00:36.31]I keep running from myself
+我始終在逃避自己
+[00:39.50]I don’t have to feel what I need to feel
+只要不去感受，就不必面對那些情緒
+[00:41.77]I keep running from myself
+我一次次逃離自己
+[00:44.42]But there’s just no moving mountains, you’re bound to lose (You’re bound to lose)
+有些高山終究無法繞過，逃避只會讓你注定失敗
+[00:51.07]Gotta let the rain pour down to see the blue (To see the blue)
+唯有讓大雨落下，才能看見蔚藍
+[00:56.66]No point in walking around it if you wanna get out
+若想真正走出去，繞著困境打轉毫無意義
+[01:01.27]You gotta go through, you gotta go through
+你必須穿越，你必須面對
+[01:06.88]You gotta go through, you gotta go through
+你必須穿越，你必須面對
+[01:14.85]Fake a smile, 난 웃어야만 했고
+強顏歡笑，我只能逼自己笑著
+[01:17.50]떨리는 숨은 삼켜내 들키지 않도록
+將顫抖的呼吸吞回去，不讓任何人察覺
+[01:26.00]Stuck in blue, 언젠간 지나겠지
+困在憂鬱之中，總有一天會過去吧
+[01:31.85]Force a little patience but I stay in bed
+勉強自己再多一點耐心，卻依然躺在床上
+[01:35.57]So I don’t have to feel what I need to feel
+只為了不去面對那些本該感受的情緒
+[01:38.22]I keep running from myself
+我始終在逃避自己
+[01:41.41]I don’t have to feel what I need to feel
+只要不去感受，就不必面對那些情緒
+[01:44.07]I keep running from myself
+我一次次逃離自己
+[01:46.55]But there’s just no moving mountains, you’re bound to lose (You’re bound to lose)
+有些高山終究無法繞過，逃避只會讓你注定失敗
+[01:53.20]Gotta let the rain pour down to see the blue (To see the blue)
+唯有讓大雨落下，才能看見蔚藍
+[01:58.80]No point in walking around it if you wanna get out
+若想真正走出去，繞著困境打轉毫無意義
+[02:03.31]You gotta go through, you gotta go through
+你必須穿越，你必須面對
+[02:08.93]You gotta go through, you gotta go through
+你必須穿越，你必須面對
+[02:14.77]Yeah, you gotta go, you gotta go
+是啊，你得向前走，不能停在原地
+[02:17.96]You gotta go through
+你必須面對
+[02:20.62]You gotta go, you gotta go
+你得繼續走，不能就此停下
+[02:23.59]You gotta go through
+你必須面對
+[02:26.26]I keep walking, 여전히 겨울에 잠겨
+我仍不停走著，卻依舊深陷寒冬
+[02:30.78]It’s too tight to breathe
+胸口像被緊緊束住，連呼吸都困難
+[02:32.14]But I’ve been holding back my cries (Cries)
+可我始終強忍著淚水，不讓哭聲洩漏
+[02:35.32]That’s why I can’t sleep at night (At night, at night)
+所以每到夜裡，我始終無法入睡
+[02:41.16]It’s just no moving mountains, you’re bound to lose
+有些高山終究無法繞過，逃避只會讓你注定失敗
+[02:46.75]Gotta let the rain pour down to see the blue
+唯有讓大雨落下，才能看見蔚藍
+[02:52.35]No point in walking around it if you wanna get out (Oh)
+若想真正走出去，繞著困境打轉毫無意義
+[02:56.88]You gotta go through, you gotta go through
+你必須穿越，你必須面對
+[03:02.65]You gotta go through, you gotta go through
+你必須穿越，你必須面對
+[03:09.17]Yeah, you gotta go, you gotta go (You gotta go through)
+是啊，你得向前走，不能停下（你必須穿越）
+[03:11.45]You gotta go through (You gotta go through)
+你必須走過這一切（你必須面對）
+[03:14.55]You gotta go, you gotta go (You gotta go through)
+你得繼續走，不能就此停下（你必須穿越）
+[03:17.10]You gotta go through (You gotta go through)
+你必須穿越（你必須面對）
+[03:19.88]Yeah, you gotta go, you gotta go
+是啊，你得向前走，不能停在原地
+[03:22.95]You gotta go through
+你必須面對`;
+
+    const TWO_PLAYLISTS_DATA = [
+      {
+        id: "pl_solo",
+        name: "WINTER SOLO",
+        cover: "assets/soloalbum/SOLOfront_200.jpg",
+        songs: [
+          {
+            title: "Lips",
+            artist: "WINTER",
+            source: "lips (online-audio-converter.com).mp3",
+            cover: "assets/soloalbum/SOLOfront_200.jpg",
+            labelImg: "assets/solocd/solocd_200.jpg",
+            backCover: "assets/soloalbum/SOLOback_200.jpg",
+            imgScale: 1.0,
+            imgOffsetX: 0.0,
+            imgOffsetY: 0.0,
+            duration: 230,
+            volume: 0.65,
+            lyrics: parseLrc(LIPS_LRC_TEXT)
+          },
+          {
+            title: "Spark",
+            artist: "WINTER",
+            source: "spark (online-audio-converter.com).mp3",
+            cover: "assets/soloalbum/SOLOleft_200.jpg",
+            labelImg: "assets/solocd/Spark_cd_200.jpg",
+            backCover: "assets/soloalbum/SOLOback_200.jpg",
+            imgScale: 1.0,
+            imgOffsetX: 0.0,
+            imgOffsetY: 0.0,
+            duration: 195,
+            volume: 0.60,
+            lyrics: parseLrc(SPARK_LRC_TEXT)
+          },
+          {
+            title: "BLUE",
+            artist: "WINTER",
+            source: "blue (online-audio-converter.com).mp3",
+            cover: "assets/soloalbum/SOLOright_200.jpg",
+            labelImg: "assets/solocd/BLUE_cd_200.jpg",
+            backCover: "assets/soloalbum/SOLOback_200.jpg",
+            imgScale: 1.0,
+            imgOffsetX: 0.0,
+            imgOffsetY: 0.0,
+            duration: 211,
+            volume: 0.60,
+            lyrics: parseLrc(BLUE_LRC_TEXT)
+          },
+          {
+            title: "SaddIe Up",
+            artist: "WINTER",
+            source: "Saddle Up (online-audio-converter.com).mp3",
+            cover: "assets/soloalbum/SOLOfront_200.jpg",
+            labelImg: "assets/solocd/saddleup_cd_200.jpg",
+            backCover: "assets/soloalbum/SOLOback_200.jpg",
+            imgScale: 1.0,
+            imgOffsetX: 0.0,
+            imgOffsetY: 0.0,
+            duration: 230,
+            volume: 0.60,
+            lyrics: parseLrc(SADDLE_LRC_TEXT)
+          },
+          {
+            title: "Speed of Summer",
+            artist: "WINTER",
+            source: "speed of summer (online-audio-converter.com).mp3",
+            cover: "assets/soloalbum/SOLOleft_200.jpg",
+            labelImg: "assets/solocd/speedofsummer_cd_200.jpg",
+            backCover: "assets/soloalbum/SOLOback_200.jpg",
+            imgScale: 1.0,
+            imgOffsetX: 0.0,
+            imgOffsetY: 0.0,
+            duration: 210,
+            volume: 0.60,
+            lyrics: parseLrc(SPEED_OF_SUMMER_LRC_TEXT)
+          },
+          {
+            title: "Time Walking On Memories기억을 걷는 시간",
+            artist: "WINTER",
+            source: "time walking on memories (online-audio-converter.com).mp3",
+            cover: "assets/soloalbum/SOLOright_200.jpg",
+            labelImg: "assets/solocd/timewalkingonmemories_cd_200.jpg",
+            backCover: "assets/soloalbum/SOLOback_200.jpg",
+            imgScale: 1.0,
+            imgOffsetX: 0.0,
+            imgOffsetY: 0.0,
+            duration: 323,
+            volume: 0.60,
+            lyrics: parseLrc(TIME_WALKING_LRC_TEXT)
+          },
+          {
+            title: "Voyage",
+            artist: "WINTER",
+            source: "Voyage_WlNTER_128k.mp3",
+            cover: "assets/soloalbum/SOLOfront_200.jpg",
+            labelImg: "assets/solocd/voyage_cd_200.jpg",
+            backCover: "assets/soloalbum/SOLOback_200.jpg",
+            imgScale: 1.0,
+            imgOffsetX: 0.0,
+            imgOffsetY: 0.0,
+            duration: 235,
+            volume: 0.65,
+            lyrics: parseLrc(VOYAGE_LRC_TEXT)
+          },
+          {
+            title: "Forever Love",
+            artist: "WINTER",
+            source: "https://raw.githubusercontent.com/u11150003-arch/WINTER-PLAYLIST/main/08Forever_Love.mp3",
+            cover: "assets/soloalbum/forever_love_cover.JPG",
+            labelImg: "assets/solocd/forever_love_cd.PNG",
+            backCover: "assets/soloalbum/forever_love_cover.JPG",
+            imgScale: 1.0,
+            imgOffsetX: 0.0,
+            imgOffsetY: 0.0,
+            duration: 135,
+            volume: 0.75,
+            lyrics: parseLrc(FOREVER_LOVE_LRC_TEXT)
+          }
+        ]
+      },
+      {
+        id: "pl_blues",
+        name: "WINTER Blues",
+        cover: "assets/bluesalbum/Bluesfront_200.jpg",
+        songs: [
+          {
+            title: "Be Be Your Love",
+            artist: "WINTER",
+            source: "01 Be Be Your Love.mp3",
+            cover: "assets/bluesalbum/Bluesfront_200.jpg",
+            labelImg: "assets/bluescd/Bluesbdaycd_200.jpg",
+            backCover: "assets/bluesalbum/Bluesback_200.jpg",
+            imgScale: 1.0,
+            imgOffsetX: 0.0,
+            imgOffsetY: 0.0,
+            duration: 220,
+            volume: 1.0,
+            lyrics: parseLrc(BE_BE_YOUR_LOVE_LRC_TEXT)
+          },
+          {
+            title: "What You Won’t Do For Love",
+            artist: "WINTER",
+            source: "02 What You Won_t Do For Love.mp3",
+            cover: "assets/bluesalbum/Bluesleft_200.jpg",
+            labelImg: "assets/bluescd/Bluesbdaycd_200.jpg",
+            backCover: "assets/bluesalbum/Bluesback_200.jpg",
+            imgScale: 1.0,
+            imgOffsetX: 0.0,
+            imgOffsetY: 0.0,
+            duration: 210,
+            volume: 1.0,
+            lyrics: parseLrc(WHAT_YOU_WONT_DO_LRC_TEXT)
+          },
+          {
+            title: "YUKON",
+            artist: "WINTER",
+            source: "03 YUKON.mp3",
+            cover: "assets/bluesalbum/Bluescd200.jpg",
+            labelImg: "assets/bluescd/Bluesbdaycd_200.jpg",
+            backCover: "assets/bluesalbum/Bluesback_200.jpg",
+            imgScale: 1.0,
+            imgOffsetX: 0.0,
+            imgOffsetY: 0.0,
+            duration: 198,
+            volume: 1.0,
+            lyrics: parseLrc(YUKON_LRC_TEXT)
+          },
+          {
+            title: "거짓말 거짓말 거짓말",
+            artist: "WINTER",
+            source: "04.mp3",
+            cover: "assets/bluesalbum/Bluesfront_200.jpg",
+            labelImg: "assets/bluescd/Bluesbdaycd_200.jpg",
+            backCover: "assets/bluesalbum/Bluesback_200.jpg",
+            imgScale: 1.0,
+            imgOffsetX: 0.0,
+            imgOffsetY: 0.0,
+            duration: 245,
+            volume: 1.0,
+            lyrics: parseLrc(GEOTJITMAL_LRC_TEXT)
+          },
+          {
+            title: "Only Wanna Give It To You",
+            artist: "WINTER",
+            source: "05 Only Wanna Give It To You.mp3",
+            cover: "assets/bluesalbum/Bluesleft_200.jpg",
+            labelImg: "assets/bluescd/Bluesbdaycd_200.jpg",
+            backCover: "assets/bluesalbum/Bluesback_200.jpg",
+            imgScale: 1.0,
+            imgOffsetX: 0.0,
+            imgOffsetY: 0.0,
+            duration: 215,
+            volume: 1.0,
+            lyrics: parseLrc(ONLY_WANNA_GIVE_IT_LRC_TEXT)
+          },
+          {
+            title: "21",
+            artist: "WINTER",
+            source: "06 21.mp3",
+            cover: "assets/bluesalbum/Bluescd200.jpg",
+            labelImg: "assets/bluescd/Bluesbdaycd_200.jpg",
+            backCover: "assets/bluesalbum/Bluesback_200.jpg",
+            imgScale: 1.0,
+            imgOffsetX: 0.0,
+            imgOffsetY: 0.0,
+            duration: 190,
+            volume: 1.0,
+            lyrics: parseLrc(TWO_ONE_LRC_TEXT)
+          },
+          {
+            title: "imperfect for you",
+            artist: "WINTER",
+            source: "07 imperfect for you.mp3",
+            cover: "assets/bluesalbum/Bluesfront_200.jpg",
+            labelImg: "assets/bluescd/Bluesbdaycd_200.jpg",
+            backCover: "assets/bluesalbum/Bluesback_200.jpg",
+            imgScale: 1.0,
+            imgOffsetX: 0.0,
+            imgOffsetY: 0.0,
+            duration: 202,
+            volume: 1.0,
+            lyrics: parseLrc(IMPERFECT_FOR_YOU_LRC_TEXT)
+          },
+          {
+            title: "BLUE",
+            artist: "WINTER",
+            source: "08 BLUE - WINTER Solo.mp3",
+            cover: "assets/bluesalbum/Bluesleft_200.jpg",
+            labelImg: "assets/bluescd/Bluesbdaycd_200.jpg",
+            backCover: "assets/bluesalbum/Bluesback_200.jpg",
+            imgScale: 1.0,
+            imgOffsetX: 0.0,
+            imgOffsetY: 0.0,
+            duration: 215,
+            volume: 1.0,
+            lyrics: parseLrc(BLUE_BLUES_LRC_TEXT)
+          }
+        ]
+      }
+    ];
+
+    let store = TWO_PLAYLISTS_DATA;
+    try {
+      const saved = JSON.parse(localStorage.getItem('winter_playlist_store_v93'));
+      if (Array.isArray(saved) && saved.length > 0 && saved[0].songs && saved[0].songs.length > 0) {
+        store = saved;
+      }
+    } catch(e) {
+      store = TWO_PLAYLISTS_DATA;
+    }
+
+    let modelScale = parseFloat(localStorage.getItem('winter_model_scale')) || 1.0;
+
+    function persistData() {
+      localStorage.setItem('winter_playlist_store_v93', JSON.stringify(store));
+      localStorage.setItem('winter_model_scale', modelScale);
+    }
+
+    let plIdx = 0;
+    let trackIdx = 0;
+    let isPlaying = false;
+    let isDraggingSeek = false;
+    let currentSec = 0;
+    let totalDuration = 230;
+    let hasPlayedFirstTrack = false;
+
+    const nativeAudio = document.getElementById('native-audio');
+
+    function updateMediaSession(song, pl) {
+      if ('mediaSession' in navigator) {
+        const coverUrl = normalizeImageUrl(song.cover || pl.cover);
+        navigator.mediaSession.metadata = new MediaMetadata({
+          title: song.title,
+          artist: song.artist || "WINTER",
+          album: pl.name || "WINTER PLAYLIST",
+          artwork: [
+            { src: coverUrl, sizes: '512x512', type: 'image/jpeg' }
+          ]
+        });
+
+        navigator.mediaSession.playbackState = "playing";
+
+        navigator.mediaSession.setActionHandler('play', () => {
+          playActiveSong(false);
+        });
+        navigator.mediaSession.setActionHandler('pause', () => {
+          pauseActiveSong();
+        });
+        navigator.mediaSession.setActionHandler('previoustrack', () => {
+          playPrev();
+        });
+        navigator.mediaSession.setActionHandler('nexttrack', () => {
+          playNext();
+        });
+      }
+    }
+
+    function normalizeImageUrl(url) {
+      if (!url) return '';
+      url = url.trim();
+      const offline = isOfflineMode();
+
+      if (!url.startsWith('http://') && !url.startsWith('https://') && !url.startsWith('data:')) {
+        const cleanPath = url.replace(/^\.\//, '');
+        return offline ? ('./' + cleanPath) : (BASE_REPO_URL + cleanPath);
+      }
+
+      if (offline && url.includes('WINTER-PLAYLIST/main/')) {
+        const rel = url.split('WINTER-PLAYLIST/main/')[1];
+        return './' + decodeURIComponent(rel);
+      }
+
+      const driveMatch = url.match(/\/file\/d\/([a-zA-Z0-9_-]+)/) || 
+                         url.match(/id=([a-zA-Z0-9_-]+)/) || 
+                         url.match(/\/d\/([a-zA-Z0-9_-]+)/);
+      if (driveMatch) return `https://lh3.googleusercontent.com/d/${driveMatch[1]}`;
+      if (url.includes('dropbox.com')) return url.replace('www.dropbox.com', 'dl.dropboxusercontent.com').replace('?dl=0', '');
+      if (url.includes('imgur.com') && !url.includes('i.imgur.com')) {
+        const id = url.split('/').pop().split('.')[0];
+        return `https://i.imgur.com/${id}.jpg`;
+      }
+      if (url.includes('github.com') && url.includes('/blob/')) {
+        return url.replace('github.com', 'raw.githubusercontent.com').replace('/blob/', '/');
+      }
+      return url;
+    }
+
+    function resolveAudioUrls(rawSource) {
+      const clean = rawSource.replace(/^\.\//, '').trim();
+      let onlineUrl = clean;
+      let localUrl = '';
+
+      if (!clean.startsWith('http://') && !clean.startsWith('https://') && !clean.startsWith('data:')) {
+        onlineUrl = CD_PROJECT_BASE + encodeURIComponent(clean).replace(/%2F/g, '/');
+        localUrl = './' + clean;
+      } else {
+        if (clean.includes('github.com') && clean.includes('/blob/')) {
+          onlineUrl = clean.replace('github.com', 'raw.githubusercontent.com').replace('/blob/', '/');
+        }
+        const fileName = decodeURIComponent(onlineUrl.split('/').pop().split('?')[0]);
+        localUrl = './' + fileName;
+      }
+
+      if (isOfflineMode()) {
+        return { primary: localUrl, fallback: onlineUrl };
+      }
+      return { primary: onlineUrl, fallback: localUrl };
+    }
+
+    /* -------------------------------------------------------------
+     * 3. Three.js 3D (降噪防過曝調校)
+     * ------------------------------------------------------------*/
+    const container = document.getElementById('threejs-box');
+    const scene = new THREE.Scene();
+
+    const camera = new THREE.PerspectiveCamera(38, container.clientWidth / container.clientHeight, 0.1, 100);
+    const DEFAULT_CAM_POS = new THREE.Vector3(0, 0.1, 5.2);
+
+    function resizeCamera() {
+      const isMobile = window.innerWidth < 600;
+      DEFAULT_CAM_POS.set(0, isMobile ? 0.1 : 0.15, isMobile ? 5.2 : 4.6);
+      camera.position.copy(DEFAULT_CAM_POS);
+      camera.aspect = container.clientWidth / container.clientHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(container.clientWidth, container.clientHeight);
+    }
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance" });
+    renderer.setSize(container.clientWidth, container.clientHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 3));
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    container.appendChild(renderer.domElement);
+
+    const ambLight = new THREE.AmbientLight(0xffffff, 1.45);
+    scene.add(ambLight);
+
+    const dirLight = new THREE.DirectionalLight(0xffffff, 1.8);
+    dirLight.position.set(3, 4, 3.5);
+    scene.add(dirLight);
+
+    const rimLight = new THREE.DirectionalLight(0xd4d4d8, 1.3);
+    rimLight.position.set(4, -1.8, 2.8);
+    scene.add(rimLight);
+
+    const turntableGroup = new THREE.Group();
+    turntableGroup.scale.set(modelScale, modelScale, modelScale);
+    scene.add(turntableGroup);
+
+    function createShadowCanvas() {
+      const c = document.createElement('canvas');
+      c.width = 512; c.height = 512;
+      const ctx = c.getContext('2d');
+      const grad = ctx.createRadialGradient(256, 256, 30, 256, 256, 240);
+      grad.addColorStop(0, 'rgba(0, 0, 0, 0.7)');
+      grad.addColorStop(0.5, 'rgba(0, 0, 0, 0.3)');
+      grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 512, 512);
+      return new THREE.CanvasTexture(c);
+    }
+    const shadowGeo = new THREE.PlaneGeometry(3.8, 2.8);
+    const shadowMat = new THREE.MeshBasicMaterial({
+      map: createShadowCanvas(),
+      transparent: true,
+      opacity: 0.85,
+      depthWrite: false
+    });
+    const shadowMesh = new THREE.Mesh(shadowGeo, shadowMat);
+    shadowMesh.position.set(0.1, -0.05, -0.15);
+    turntableGroup.add(shadowMesh);
+
+    function createGrooveVinylTexture() {
+      const c = document.createElement('canvas');
+      c.width = 1024; c.height = 1024;
+      const ctx = c.getContext('2d');
+
+      ctx.fillStyle = '#0f1014';
+      ctx.fillRect(0, 0, 1024, 1024);
+
+      const grad = ctx.createConicGradient(0, 512, 512);
+      grad.addColorStop(0.00, 'rgba(15, 16, 20, 1)');
+      grad.addColorStop(0.12, 'rgba(65, 68, 80, 0.65)');
+      grad.addColorStop(0.25, 'rgba(15, 16, 20, 1)');
+      grad.addColorStop(0.50, 'rgba(15, 16, 20, 1)');
+      grad.addColorStop(0.62, 'rgba(65, 68, 80, 0.65)');
+      grad.addColorStop(0.75, 'rgba(15, 16, 20, 1)');
+      grad.addColorStop(1.00, 'rgba(15, 16, 20, 1)');
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.arc(512, 512, 500, 0, Math.PI * 2);
+      ctx.fill();
+
+      for (let r = 85; r < 496; r += 2.2) {
+        ctx.beginPath();
+        ctx.arc(512, 512, r, 0, Math.PI * 2);
+        if (r % 14 === 0) {
+          ctx.strokeStyle = 'rgba(255, 255, 255, 0.18)';
+          ctx.lineWidth = 1.2;
+        } else {
+          ctx.strokeStyle = 'rgba(0, 0, 0, 0.45)';
+          ctx.lineWidth = 0.8;
+        }
+        ctx.stroke();
+      }
+
+      ctx.beginPath();
+      ctx.arc(512, 512, 496, 0, Math.PI * 2);
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.28)';
+      ctx.lineWidth = 2.5;
+      ctx.stroke();
+
+      const tex = new THREE.CanvasTexture(c);
+      tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+      return tex;
+    }
+
+    const texLoader = new THREE.TextureLoader();
+    texLoader.setCrossOrigin('anonymous');
+
+    const coverGeo = new THREE.BoxGeometry(2.0, 2.0, 0.05);
+    const coverSideMat = [
+      new THREE.MeshStandardMaterial({ color: 0x14151a, roughness: 0.6 }),
+      new THREE.MeshStandardMaterial({ color: 0x14151a, roughness: 0.6 }),
+      new THREE.MeshStandardMaterial({ color: 0x14151a, roughness: 0.6 }),
+      new THREE.MeshStandardMaterial({ color: 0x14151a, roughness: 0.6 }),
+      new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.55 }),
+      new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.55 })
+    ];
+    const coverMesh = new THREE.Mesh(coverGeo, coverSideMat);
+    coverMesh.position.set(-0.55, 0, 0);
+    turntableGroup.add(coverMesh);
+
+    const discGroup = new THREE.Group();
+    const discGeo = new THREE.CylinderGeometry(0.95, 0.95, 0.02, 64);
+    const discMat = new THREE.MeshStandardMaterial({
+      color: 0x14151a,
+      map: createGrooveVinylTexture(),
+      roughness: 0.32,
+      metalness: 0.55
+    });
+    const discMesh = new THREE.Mesh(discGeo, discMat);
+    discMesh.rotation.x = Math.PI / 2;
+    discGroup.add(discMesh);
+
+    const labelGeo = new THREE.CylinderGeometry(0.35, 0.35, 0.025, 32);
+    const labelMesh = new THREE.Mesh(labelGeo, new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.45 }));
+    labelMesh.rotation.x = Math.PI / 2;
+    discGroup.add(labelMesh);
+
+    const VINYL_REST_X = 0.52;
+    const VINYL_OUT_X = 0.95;
+    discGroup.position.set(VINYL_REST_X, 0, 0.01);
+    turntableGroup.add(discGroup);
+
+    function setupHighQualityTexture(tex) {
+      tex.colorSpace = THREE.SRGBColorSpace;
+      tex.minFilter = THREE.LinearFilter;
+      tex.magFilter = THREE.LinearFilter;
+      tex.generateMipmaps = false;
+      tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+      tex.needsUpdate = true;
+    }
+
+    function sampleEdgeColorAndApplySides(img) {
+      try {
+        const canvas = document.createElement('canvas');
+        canvas.width = img.width || 64;
+        canvas.height = img.height || 64;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+        const leftPixel = ctx.getImageData(2, Math.floor(canvas.height / 2), 1, 1).data;
+        const leftColor = new THREE.Color(leftPixel[0]/255, leftPixel[1]/255, leftPixel[2]/255);
+
+        const topPixel = ctx.getImageData(Math.floor(canvas.width / 2), 2, 1, 1).data;
+        const topColor = new THREE.Color(topPixel[0]/255, topPixel[1]/255, topPixel[2]/255);
+
+        const btmPixel = ctx.getImageData(Math.floor(canvas.width / 2), canvas.height - 3, 1, 1).data;
+        const btmColor = new THREE.Color(btmPixel[0]/255, btmPixel[1]/255, btmPixel[2]/255);
+
+        const rightPixel = ctx.getImageData(canvas.width - 3, Math.floor(canvas.height / 2), 1, 1).data;
+        const rightColor = new THREE.Color(rightPixel[0]/255, rightPixel[1]/255, rightPixel[2]/255);
+
+        coverMesh.material[0].color.copy(rightColor);
+        coverMesh.material[1].color.copy(leftColor);
+        coverMesh.material[2].color.copy(topColor);
+        coverMesh.material[3].color.copy(btmColor);
+
+        for (let i = 0; i < 4; i++) {
+          coverMesh.material[i].needsUpdate = true;
+        }
+      } catch (err) {
+        const fallbackColor = new THREE.Color(0x0c0e14);
+        for (let i = 0; i < 4; i++) {
+          coverMesh.material[i].color.copy(fallbackColor);
+          coverMesh.material[i].needsUpdate = true;
+        }
+      }
+    }
+
+    function applyCoverTo3D(frontUrl, backUrl, labelUrl, scale = 1.0, ox = 0.0, oy = 0.0) {
+      if (!frontUrl) return;
+      const directFront = normalizeImageUrl(frontUrl);
+      const directBack = backUrl ? normalizeImageUrl(backUrl) : directFront;
+      const directLabel = labelUrl ? normalizeImageUrl(labelUrl) : directFront;
+
+      texLoader.load(directFront, (tex) => {
+        setupHighQualityTexture(tex);
+        tex.repeat.set(1 / scale, 1 / scale);
+        tex.offset.set(
+          (1 - 1/scale)/2 - (ox / scale),
+          (1 - 1/scale)/2 - (oy / scale)
+        );
+        coverMesh.material[4].map = tex;
+        coverMesh.material[4].needsUpdate = true;
+        sampleEdgeColorAndApplySides(tex.image);
+      });
+
+      texLoader.load(directBack, (tex) => {
+        setupHighQualityTexture(tex);
+        coverMesh.material[5].map = tex;
+        coverMesh.material[5].needsUpdate = true;
+      });
+
+      texLoader.load(directLabel, (tex) => {
+        setupHighQualityTexture(tex);
+        labelMesh.material.map = tex;
+        labelMesh.material.needsUpdate = true;
+      });
+    }
+
+    /* -------------------------------------------------------------
+     * 旋轉展示動態控制
+     * ------------------------------------------------------------*/
+    let isTouching = false;
+    let prevPointerX = 0;
+    let prevPointerY = 0;
+    let targetRotY = 0;
+    let targetRotX = 0;
+    let hasMoved = false;
+
+    let isAutoRotating = false;
+    let autoRotStartTime = 0;
+    const AUTO_ROT_DURATION = 15000;
+
+    function triggerSlow15sSpin() {
+      isAutoRotating = true;
+      autoRotStartTime = performance.now();
+      turntableGroup.rotation.y = 0;
+      targetRotY = 0;
+      targetRotX = 0;
+    }
+
+    function onPointerDown(e) {
+      isAutoRotating = false;
+      isTouching = true;
+      hasMoved = false;
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      prevPointerX = clientX;
+      prevPointerY = clientY;
+    }
+
+    function onPointerMove(e) {
+      if (!isTouching) return;
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      const deltaX = clientX - prevPointerX;
+      const deltaY = clientY - prevPointerY;
+
+      if (Math.abs(deltaX) > 3 || Math.abs(deltaY) > 3) {
+        hasMoved = true;
+      }
+
+      targetRotY += deltaX * 0.008;
+      targetRotX += deltaY * 0.006;
+      targetRotX = Math.max(-0.55, Math.min(0.55, targetRotX));
+
+      prevPointerX = clientX;
+      prevPointerY = clientY;
+    }
+
+    function onPointerUp() {
+      if (!hasMoved && isTouching) {
+        triggerResetView();
+      }
+      isTouching = false;
+    }
+
+    const stageEl = renderer.domElement;
+    stageEl.addEventListener('mousedown', onPointerDown);
+    window.addEventListener('mousemove', onPointerMove);
+    window.addEventListener('mouseup', onPointerUp);
+
+    stageEl.addEventListener('touchstart', onPointerDown, { passive: true });
+    window.addEventListener('touchmove', onPointerMove, { passive: true });
+    window.addEventListener('touchend', onPointerUp);
+
+    function triggerResetView() {
+      isAutoRotating = false;
+      targetRotX = 0;
+      targetRotY = 0;
+    }
+
+    window.addEventListener('resize', resizeCamera);
+    resizeCamera();
+
+    function renderLoop() {
+      requestAnimationFrame(renderLoop);
+
+      if (isAutoRotating) {
+        const elapsed = performance.now() - autoRotStartTime;
+        const progress = Math.min(1, elapsed / AUTO_ROT_DURATION);
+        turntableGroup.rotation.y = progress * (Math.PI * 2);
+        turntableGroup.rotation.x = THREE.MathUtils.lerp(turntableGroup.rotation.x, 0, 0.08);
+
+        if (progress >= 1) {
+          isAutoRotating = false;
+          turntableGroup.rotation.y = 0;
+          targetRotY = 0;
+          targetRotX = 0;
+        }
+      } else {
+        turntableGroup.rotation.y = THREE.MathUtils.lerp(turntableGroup.rotation.y, targetRotY, 0.1);
+        turntableGroup.rotation.x = THREE.MathUtils.lerp(turntableGroup.rotation.x, targetRotX, 0.1);
+      }
+
+      if (isPlaying) {
+        discGroup.rotation.z -= 0.010;
+        discGroup.position.x = THREE.MathUtils.lerp(discGroup.position.x, VINYL_OUT_X, 0.06);
+      } else {
+        discGroup.position.x = THREE.MathUtils.lerp(discGroup.position.x, VINYL_REST_X, 0.06);
+      }
+
+      renderer.render(scene, camera);
+    }
+    renderLoop();
+
+    /* -------------------------------------------------------------
+     * 4. 音訊系統（新舊版 Safari 相容 ＋ 線上/離線自動雙軌切換）
+     * ------------------------------------------------------------*/
+    let currentFallbackAudioUrl = '';
+    let hasTriedFallback = false;
+
+    nativeAudio.addEventListener('error', () => {
+      if (!hasTriedFallback && currentFallbackAudioUrl && nativeAudio.src !== currentFallbackAudioUrl) {
+        hasTriedFallback = true;
+        nativeAudio.src = currentFallbackAudioUrl;
+        nativeAudio.load();
+        if (isPlaying) {
+          nativeAudio.play().catch(() => setPlayState(false));
+        }
+      }
+    });
+
+    function setPlayState(active) {
+      isPlaying = active;
+      const svg = document.getElementById('play-svg-icon');
+      if (active) {
+        svg.innerHTML = '<path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>';
+      } else {
+        svg.innerHTML = '<path d="M8 5v14l11-7z"/>';
+      }
+    }
+
+    function updateProgressUI(cur, total) {
+      currentSec = cur;
+      totalDuration = total || 211;
+      const pct = Math.min(100, Math.max(0, (cur / totalDuration) * 100));
+      document.getElementById('seek-progress').style.width = `${pct}%`;
+      const curM = Math.floor(cur / 60);
+      const curS = Math.floor(cur % 60);
+      const totM = Math.floor(totalDuration / 60);
+      const totS = Math.floor(totalDuration % 60);
+      document.getElementById('lbl-curr').textContent = `${String(curM).padStart(2,'0')}:${String(curS).padStart(2,'0')}`;
+      document.getElementById('lbl-total').textContent = `${String(totM).padStart(2,'0')}:${String(totS).padStart(2,'0')}`;
+      syncLyrics(cur);
+    }
+
+    nativeAudio.addEventListener('timeupdate', () => {
+      if (isDraggingSeek) return;
+      updateProgressUI(nativeAudio.currentTime, nativeAudio.duration || totalDuration);
+    });
+    nativeAudio.addEventListener('playing', () => setPlayState(true));
+    nativeAudio.addEventListener('pause', () => setPlayState(false));
+
+    nativeAudio.addEventListener('ended', () => {
+      playNext();
+    });
+
+    function playActiveSong(isNewTrack = false) {
+      if (!store || !store[plIdx] || !store[plIdx].songs[trackIdx]) return;
+      const curPl = store[plIdx];
+      const song = curPl.songs[trackIdx];
+
+      renderUI();
+      updateMediaSession(song, curPl);
+
+      document.title = `${song.title} - WINTER PLAYLIST`;
+
+      if (isNewTrack || !hasPlayedFirstTrack) {
+        triggerSlow15sSpin();
+        hasPlayedFirstTrack = true;
+      }
+
+      totalDuration = song.duration || 211;
+      const targetVolume = (typeof song.volume === 'number') ? song.volume : (plIdx === 1 ? 1.0 : 0.65);
+
+      const resolved = resolveAudioUrls(song.source);
+      const directSrc = resolved.primary;
+      currentFallbackAudioUrl = resolved.fallback;
+
+      nativeAudio.volume = Math.min(1.0, Math.max(0, targetVolume));
+
+      if (isNewTrack || !nativeAudio.src || (!nativeAudio.src.endsWith(encodeURI(directSrc.replace(/^\.\//, ''))) && nativeAudio.src !== directSrc)) {
+        hasTriedFallback = false;
+        currentSec = 0;
+        updateProgressUI(0, totalDuration);
+
+        nativeAudio.src = directSrc;
+        nativeAudio.load();
+        nativeAudio.currentTime = 0;
+
+        const p = nativeAudio.play();
+        if (p !== undefined) {
+          p.then(() => {
+            setPlayState(true);
+            if ('mediaSession' in navigator) navigator.mediaSession.playbackState = "playing";
+          }).catch(err => {
+            console.log("Audio waiting for gesture:", err);
+            setPlayState(false);
+          });
+        }
+      } else {
+        if (currentSec > 0 && Math.abs(nativeAudio.currentTime - currentSec) > 1) {
+          nativeAudio.currentTime = currentSec;
+        }
+        const p = nativeAudio.play();
+        if (p !== undefined) {
+          p.then(() => {
+            setPlayState(true);
+            if ('mediaSession' in navigator) navigator.mediaSession.playbackState = "playing";
+          }).catch(err => {
+            console.log("Audio waiting for gesture:", err);
+            setPlayState(false);
+          });
+        }
+      }
+    }
+
+    function pauseActiveSong() {
+      setPlayState(false);
+      currentSec = nativeAudio.currentTime;
+      nativeAudio.pause();
+      if ('mediaSession' in navigator) {
+        navigator.mediaSession.playbackState = "paused";
+      }
+    }
+
+    /* -------------------------------------------------------------
+     * 5. 進度條拖曳
+     * ------------------------------------------------------------*/
+    const seekContainer = document.getElementById('seek-container');
+    const seekProgress = document.getElementById('seek-progress');
+
+    function getSeekFraction(e) {
+      const rect = seekContainer.getBoundingClientRect();
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const pos = clientX - rect.left;
+      return Math.min(1, Math.max(0, pos / rect.width));
+    }
+
+    function handleSeekMove(e) {
+      if (!isDraggingSeek) return;
+      const frac = getSeekFraction(e);
+      seekProgress.style.width = `${frac * 100}%`;
+      const cur = frac * totalDuration;
+      const m = Math.floor(cur / 60);
+      const s = Math.floor(cur % 60);
+      document.getElementById('lbl-curr').textContent = `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+    }
+
+    function handleSeekEnd(e) {
+      if (!isDraggingSeek) return;
+      isDraggingSeek = false;
+      const frac = getSeekFraction(e.changedTouches ? e.changedTouches[0] : e);
+      currentSec = frac * totalDuration;
+
+      nativeAudio.currentTime = currentSec;
+      updateProgressUI(currentSec, totalDuration);
+    }
+
+    seekContainer.addEventListener('mousedown', (e) => { isDraggingSeek = true; handleSeekMove(e); });
+    window.addEventListener('mousemove', handleSeekMove);
+    window.addEventListener('mouseup', handleSeekEnd);
+
+    seekContainer.addEventListener('touchstart', (e) => { isDraggingSeek = true; handleSeekMove(e); }, { passive: false });
+    window.addEventListener('touchmove', handleSeekMove, { passive: false });
+    window.addEventListener('touchend', handleSeekEnd);
+
+    /* -------------------------------------------------------------
+     * 6. 歌詞渲染
+     * ------------------------------------------------------------*/
+    function syncLyrics(sec) {
+      const song = store[plIdx]?.songs[trackIdx];
+      if (!song || !song.lyrics) return;
+
+      let idx = -1;
+      for (let i = 0; i < song.lyrics.length; i++) {
+        if (sec >= song.lyrics[i].time) idx = i;
+        else break;
+      }
+
+      const rows = document.querySelectorAll('.lyric-row');
+      rows.forEach((r, i) => {
+        if (i === idx) {
+          if (!r.classList.contains('active')) {
+            r.classList.add('active');
+            const scroller = document.getElementById('lyrics-scroller');
+            scroller.scrollTo({ top: r.offsetTop - (scroller.clientHeight / 2) + 12, behavior: 'smooth' });
+          }
+        } else {
+          r.classList.remove('active');
+        }
+      });
+    }
+
+    function renderLyricsList() {
+      const scroller = document.getElementById('lyrics-scroller');
+      scroller.innerHTML = '';
+      
+      scroller.style.scrollBehavior = 'auto';
+      scroller.scrollTop = 0;
+      setTimeout(() => {
+        scroller.style.scrollBehavior = 'smooth';
+      }, 50);
+
+      const song = store[plIdx]?.songs[trackIdx];
+
+      if (!song || !song.lyrics || song.lyrics.length === 0) {
+        scroller.innerHTML = '<div class="lyric-row"><div class="lyric-primary">純音樂 / Instrumental</div></div>';
+        return;
+      }
+
+      song.lyrics.forEach(l => {
+        const div = document.createElement('div');
+        div.className = 'lyric-row';
+
+        const pSpan = document.createElement('div');
+        pSpan.className = 'lyric-primary';
+        pSpan.textContent = l.text;
+        div.appendChild(pSpan);
+
+        if (l.trans) {
+          const tSpan = document.createElement('div');
+          tSpan.className = 'lyric-trans';
+          tSpan.textContent = l.trans;
+          div.appendChild(tSpan);
+        }
+
+        div.onclick = () => {
+          currentSec = l.time;
+          nativeAudio.currentTime = currentSec;
+          playActiveSong(false);
+        };
+        scroller.appendChild(div);
+      });
+    }
+
+    function renderUI() {
+      if (!store || !store[plIdx]) return;
+      const curPl = store[plIdx];
+      const song = curPl.songs[trackIdx];
+      if (!song) return;
+
+      document.getElementById('disp-title').textContent = song.title;
+      document.getElementById('disp-artist').textContent = song.artist || "WINTER";
+
+      applyCoverTo3D(
+        song.cover || curPl.cover, 
+        song.backCover, 
+        song.labelImg, 
+        song.imgScale || 1.0, 
+        song.imgOffsetX || 0.0, 
+        song.imgOffsetY || 0.0
+      );
+      renderLyricsList();
+      populateDropdowns();
+    }
+
+    function playNext() {
+      const pl = store[plIdx];
+      if (!pl || pl.songs.length === 0) return;
+      trackIdx = (trackIdx + 1) % pl.songs.length;
+      currentSec = 0;
+      playActiveSong(true);
+    }
+
+    function playPrev() {
+      const pl = store[plIdx];
+      if (!pl || pl.songs.length === 0) return;
+      trackIdx = (trackIdx - 1 + pl.songs.length) % pl.songs.length;
+      currentSec = 0;
+      playActiveSong(true);
+    }
+
+    document.getElementById('btn-play').onclick = () => {
+      if (isPlaying) {
+        pauseActiveSong();
+      } else {
+        playActiveSong(false);
+      }
+    };
+    document.getElementById('btn-next').onclick = playNext;
+    document.getElementById('btn-prev').onclick = playPrev;
+
+    function populateDropdowns() {
+      const pSel = document.getElementById('sel-playlist');
+      pSel.innerHTML = '';
+      store.forEach((p, i) => {
+        const opt = document.createElement('option');
+        opt.value = i;
+        opt.textContent = p.name;
+        if (i === plIdx) opt.selected = true;
+        pSel.appendChild(opt);
+      });
+
+      const sSel = document.getElementById('sel-song');
+      sSel.innerHTML = '';
+      const songs = store[plIdx]?.songs || [];
+      songs.forEach((s, i) => {
+        const opt = document.createElement('option');
+        opt.value = i;
+        opt.textContent = s.title;
+        if (i === trackIdx) opt.selected = true;
+        sSel.appendChild(opt);
+      });
+    }
+
+    document.getElementById('sel-playlist').onchange = (e) => {
+      plIdx = parseInt(e.target.value);
+      trackIdx = 0;
+      currentSec = 0;
+      playActiveSong(true);
+    };
+
+    document.getElementById('sel-song').onchange = (e) => {
+      trackIdx = parseInt(e.target.value);
+      currentSec = 0;
+      playActiveSong(true);
+    };
+
+    /* -------------------------------------------------------------
+     * 7. 導覽選單與管理後台控制
+     * ------------------------------------------------------------*/
+    const navModal = document.getElementById('nav-modal');
+    const mountPoint = document.getElementById('admin-mount-point');
+
+    document.getElementById('btn-open-menu').onclick = () => {
+      navModal.style.display = 'flex';
+    };
+    document.getElementById('btn-close-nav').onclick = () => {
+      navModal.style.display = 'none';
+    };
+
+    document.getElementById('menu-btn-reset').onclick = () => {
+      localStorage.removeItem('winter_playlist_store_v93');
+      window.location.reload();
+    };
+
+    document.getElementById('menu-btn-admin').onclick = () => {
+      navModal.style.display = 'none';
+      openAuthModal();
+    };
+
+    function openAuthModal() {
+      mountPoint.innerHTML = document.getElementById('auth-tpl').innerHTML;
+      const authInput = document.getElementById('auth-input');
+      authInput.focus();
+
+      document.getElementById('btn-auth-close').onclick = () => { mountPoint.innerHTML = ''; };
+      document.getElementById('btn-auth-submit').onclick = () => {
+        if (authInput.value === '0401') {
+          openAdminDashboard();
+        } else {
+          alert('驗證失敗！');
+        }
+      };
+    }
+
+    document.getElementById('logo-trigger').onclick = openAuthModal;
+
+    function updateLivePreviewBox() {
+      const title = document.getElementById('form-song-title')?.value.trim() || '未命名歌曲';
+      const artist = document.getElementById('form-song-artist')?.value.trim() || 'WINTER';
+      const rawCover = document.getElementById('form-song-cover')?.value.trim() || 'assets/soloalbum/SOLOfront_200.jpg';
+      const direct = normalizeImageUrl(rawCover);
+
+      const scale = parseFloat(document.getElementById('form-img-scale')?.value || 1.0);
+      const ox = parseFloat(document.getElementById('form-img-ox')?.value || 0.0);
+      const oy = parseFloat(document.getElementById('form-img-oy')?.value || 0.0);
+
+      const thumbEl = document.getElementById('preview-box-thumb');
+      const titleEl = document.getElementById('preview-box-title');
+      const artistEl = document.getElementById('preview-box-artist');
+
+      if (titleEl) titleEl.textContent = title;
+      if (artistEl) artistEl.textContent = artist;
+      if (thumbEl) {
+        thumbEl.style.backgroundImage = `url("${direct}")`;
+        thumbEl.style.backgroundSize = `${scale * 100}%`;
+        thumbEl.style.backgroundPosition = `${50 + ox * 100}% ${50 + oy * 100}%`;
+      }
+    }
+
+    function openAdminDashboard() {
+      mountPoint.innerHTML = document.getElementById('admin-tpl').innerHTML;
+
+      const scaleSlider = document.getElementById('scale-slider');
+      scaleSlider.value = modelScale;
+      document.getElementById('scale-val-lbl').textContent = `${modelScale}x`;
+      scaleSlider.oninput = (e) => {
+        modelScale = parseFloat(e.target.value);
+        document.getElementById('scale-val-lbl').textContent = `${modelScale}x`;
+        turntableGroup.scale.set(modelScale, modelScale, modelScale);
+      };
+
+      const volSlider = document.getElementById('form-song-vol');
+      volSlider.oninput = (e) => {
+        document.getElementById('form-vol-lbl').textContent = `${parseFloat(e.target.value).toFixed(2)}x`;
+      };
+
+      const imgScale = document.getElementById('form-img-scale');
+      const imgOx = document.getElementById('form-img-ox');
+      const imgOy = document.getElementById('form-img-oy');
+
+      imgScale.oninput = (e) => {
+        document.getElementById('lbl-img-scale').textContent = `${parseFloat(e.target.value).toFixed(2)}x`;
+        updateLivePreviewBox();
+      };
+      imgOx.oninput = (e) => {
+        document.getElementById('lbl-img-ox').textContent = `${Math.round(e.target.value * 100)}%`;
+        updateLivePreviewBox();
+      };
+      imgOy.oninput = (e) => {
+        document.getElementById('lbl-img-oy').textContent = `${Math.round(e.target.value * 100)}%`;
+        updateLivePreviewBox();
+      };
+
+      document.getElementById('form-song-title').oninput = updateLivePreviewBox;
+      document.getElementById('form-song-artist').oninput = updateLivePreviewBox;
+      document.getElementById('form-song-cover').oninput = updateLivePreviewBox;
+
+      document.getElementById('btn-pick-img').onclick = () => document.getElementById('local-img-picker').click();
+      document.getElementById('local-img-picker').onchange = (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (event) => {
+          document.getElementById('form-song-cover').value = event.target.result;
+          document.getElementById('img-picker-status').textContent = `已載入: ${file.name}`;
+          updateLivePreviewBox();
+        };
+        reader.readAsDataURL(file);
+      };
+
+      document.getElementById('btn-pick-label-img').onclick = () => document.getElementById('local-label-img-picker').click();
+      document.getElementById('local-label-img-picker').onchange = (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (event) => {
+          document.getElementById('form-song-label-img').value = event.target.result;
+          document.getElementById('label-img-picker-status').textContent = `已載入: ${file.name}`;
+        };
+        reader.readAsDataURL(file);
+      };
+
+      document.getElementById('btn-pick-back-img').onclick = () => document.getElementById('local-back-img-picker').click();
+      document.getElementById('local-back-img-picker').onchange = (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (event) => {
+          document.getElementById('form-song-back-cover').value = event.target.result;
+          document.getElementById('back-img-picker-status').textContent = `已載入: ${file.name}`;
+        };
+        reader.readAsDataURL(file);
+      };
+
+      document.getElementById('btn-close-admin').onclick = () => {
+        mountPoint.innerHTML = '';
+        persistData();
+        renderUI();
+      };
+
+      document.getElementById('btn-save-song').onclick = saveSongHandler;
+      document.getElementById('btn-cancel-edit').onclick = resetSongForm;
+      document.getElementById('btn-add-pl').onclick = addPlaylistHandler;
+
+      document.getElementById('btn-copy-code').onclick = () => {
+        navigator.clipboard.writeText(document.documentElement.outerHTML).then(() => {
+          alert('已將當前完整 HTML 程式碼複製到剪貼簿！');
+        });
+      };
+
+      document.getElementById('btn-dl-html').onclick = () => {
+        const blob = new Blob([document.documentElement.outerHTML], { type: 'text/html;charset=utf-8' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'index.html';
+        a.click();
+      };
+
+      renderAdminTree();
+      updateLivePreviewBox();
+    }
+
+    function renderAdminTree() {
+      const targetPlSel = document.getElementById('form-pl-target');
+      if (!targetPlSel) return;
+      targetPlSel.innerHTML = '';
+      store.forEach((p, idx) => {
+        const opt = document.createElement('option');
+        opt.value = idx;
+        opt.textContent = p.name;
+        targetPlSel.appendChild(opt);
+      });
+
+      const tree = document.getElementById('admin-tree-view');
+      tree.innerHTML = '';
+      store.forEach((p, pI) => {
+        const pBox = document.createElement('div');
+        pBox.style.cssText = "margin-bottom:12px; background:#111216; padding:10px; border-radius:6px; border:1px solid #282a35;";
+        
+        const isFirstPl = pI === 0;
+        const isLastPl = pI === store.length - 1;
+
+        pBox.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; border-bottom:1px solid #222530; padding-bottom:6px;">
+            <strong style="color:#e4e4e7; font-size:0.84rem;">📁 ${p.name} (${p.songs.length} 首)</strong>
+            <div style="display:flex; gap:4px;">
+              <button class="btn-order" onclick="window.movePl(${pI}, -1)" ${isFirstPl ? 'disabled' : ''} title="上移歌單">⬆</button>
+              <button class="btn-order" onclick="window.movePl(${pI}, 1)" ${isLastPl ? 'disabled' : ''} title="下移歌單">⬇</button>
+              <button class="btn-act btn-del" onclick="window.delPl(${pI})" style="margin-left:4px;">刪除歌單</button>
+            </div>
+          </div>
+        `;
+
+        p.songs.forEach((s, sI) => {
+          const isFirstSong = sI === 0;
+          const isLastSong = sI === p.songs.length - 1;
+          const volDisplay = typeof s.volume === 'number' ? s.volume : (pI === 1 ? 1.0 : 0.65);
+
+          const sRow = document.createElement('div');
+          sRow.className = 'song-item-row';
+          sRow.innerHTML = `
+            <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap; max-width:180px;">🎵 ${sI + 1}. ${s.title} <small style="color:#71717a;">(${volDisplay.toFixed(2)}x)</small></span>
+            <div class="song-actions">
+              <button class="btn-order" onclick="window.moveSong(${pI}, ${sI}, -1)" ${isFirstSong ? 'disabled' : ''} title="上移">⬆</button>
+              <button class="btn-order" onclick="window.moveSong(${pI}, ${sI}, 1)" ${isLastSong ? 'disabled' : ''} title="下移">⬇</button>
+              <button class="btn-act btn-edit" onclick="window.editS(${pI}, ${sI})">編輯</button>
+              <button class="btn-act btn-del" onclick="window.delS(${pI}, ${sI})">刪除</button>
+            </div>
+          `;
+          pBox.appendChild(sRow);
+        });
+        tree.appendChild(pBox);
+      });
+    }
+
+    window.movePl = (pI, dir) => {
+      const targetIndex = pI + dir;
+      if (targetIndex < 0 || targetIndex >= store.length) return;
+      const temp = store[pI];
+      store[pI] = store[targetIndex];
+      store[targetIndex] = temp;
+      if (plIdx === pI) plIdx = targetIndex;
+      else if (plIdx === targetIndex) plIdx = pI;
+      persistData();
+      renderAdminTree();
+      renderUI();
+    };
+
+    window.moveSong = (pI, sI, dir) => {
+      const songs = store[pI].songs;
+      const targetIndex = sI + dir;
+      if (targetIndex < 0 || targetIndex >= songs.length) return;
+      const temp = songs[sI];
+      songs[sI] = songs[targetIndex];
+      songs[targetIndex] = temp;
+      if (plIdx === pI) {
+        if (trackIdx === sI) trackIdx = targetIndex;
+        else if (trackIdx === targetIndex) trackIdx = sI;
+      }
+      persistData();
+      renderAdminTree();
+      renderUI();
+    };
+
+    window.delPl = (pI) => {
+      if (store.length <= 1) return alert('請至少保留一個歌單！');
+      if (confirm(`確定刪除歌單《${store[pI].name}》？`)) {
+        store.splice(pI, 1);
+        if (plIdx >= store.length) plIdx = 0;
+        trackIdx = 0;
+        persistData();
+        renderAdminTree();
+        renderUI();
+      }
+    };
+
+    window.delS = (pI, sI) => {
+      store[pI].songs.splice(sI, 1);
+      if (plIdx === pI && trackIdx >= store[pI].songs.length) {
+        trackIdx = Math.max(0, store[pI].songs.length - 1);
+      }
+      persistData();
+      renderAdminTree();
+      renderUI();
+    };
+
+    window.editS = (pI, sI) => {
+      const s = store[pI].songs[sI];
+      document.getElementById('form-mode-title').textContent = `✦ 編輯歌曲: ${s.title}`;
+      document.getElementById('edit-song-id').value = `${pI}_${sI}`;
+      document.getElementById('form-pl-target').value = pI;
+      document.getElementById('form-song-title').value = s.title;
+      document.getElementById('form-song-artist').value = s.artist || 'WINTER';
+      document.getElementById('form-song-source').value = s.source;
+
+      const currentVol = (typeof s.volume === 'number') ? s.volume : (pI === 1 ? 1.0 : 0.65);
+      document.getElementById('form-song-vol').value = currentVol;
+      document.getElementById('form-vol-lbl').textContent = `${currentVol.toFixed(2)}x`;
+
+      const currentScale = typeof s.imgScale === 'number' ? s.imgScale : 1.0;
+      const currentOx = typeof s.imgOffsetX === 'number' ? s.imgOffsetX : 0.0;
+      const currentOy = typeof s.imgOffsetY === 'number' ? s.imgOffsetY : 0.0;
+
+      document.getElementById('form-img-scale').value = currentScale;
+      document.getElementById('lbl-img-scale').textContent = `${currentScale.toFixed(2)}x`;
+      document.getElementById('form-img-ox').value = currentOx;
+      document.getElementById('lbl-img-ox').textContent = `${Math.round(currentOx * 100)}%`;
+      document.getElementById('form-img-oy').value = currentOy;
+      document.getElementById('lbl-img-oy').textContent = `${Math.round(currentOy * 100)}%`;
+
+      document.getElementById('form-song-cover').value = s.cover || '';
+      document.getElementById('form-song-label-img').value = s.labelImg || '';
+      document.getElementById('form-song-back-cover').value = s.backCover || '';
+
+      const lyricsStr = (s.lyrics || []).map(l => {
+        let textPart = `${formatLrcTime(l.time)} ${l.text}`;
+        if (l.trans) textPart += `\n${l.trans}`;
+        return textPart;
+      }).join('\n');
+      document.getElementById('form-song-lyrics').value = lyricsStr;
+
+      document.getElementById('btn-cancel-edit').style.display = 'inline-block';
+      document.getElementById('admin-modal').scrollTo({ top: 0, behavior: 'smooth' });
+
+      updateLivePreviewBox();
+    };
+
+    function resetSongForm() {
+      document.getElementById('form-mode-title').textContent = '✦ 新增歌曲';
+      document.getElementById('edit-song-id').value = '';
+      document.getElementById('form-song-title').value = '';
+      document.getElementById('form-song-artist').value = 'WINTER';
+      document.getElementById('form-song-source').value = '';
+      document.getElementById('form-song-vol').value = 1.0;
+      document.getElementById('form-vol-lbl').textContent = '1.00x';
+
+      document.getElementById('form-img-scale').value = 1.0;
+      document.getElementById('lbl-img-scale').textContent = '1.00x';
+      document.getElementById('form-img-ox').value = 0.0;
+      document.getElementById('lbl-img-ox').textContent = '0%';
+      document.getElementById('form-img-oy').value = 0.0;
+      document.getElementById('lbl-img-oy').textContent = '0%';
+
+      document.getElementById('form-song-cover').value = '';
+      document.getElementById('form-song-label-img').value = '';
+      document.getElementById('form-song-back-cover').value = '';
+      document.getElementById('form-song-lyrics').value = '';
+      document.getElementById('img-picker-status').textContent = '';
+      document.getElementById('label-img-picker-status').textContent = '';
+      document.getElementById('back-img-picker-status').textContent = '';
+      document.getElementById('btn-cancel-edit').style.display = 'none';
+
+      updateLivePreviewBox();
+    }
+
+    function saveSongHandler() {
+      const editKey = document.getElementById('edit-song-id').value;
+      const targetPl = parseInt(document.getElementById('form-pl-target').value);
+      const title = document.getElementById('form-song-title').value.trim();
+      const artist = document.getElementById('form-song-artist').value.trim() || 'WINTER';
+      const source = document.getElementById('form-song-source').value.trim();
+      const volume = parseFloat(document.getElementById('form-song-vol').value) || 1.0;
+      const imgScale = parseFloat(document.getElementById('form-img-scale').value) || 1.0;
+      const imgOffsetX = parseFloat(document.getElementById('form-img-ox').value) || 0.0;
+      const imgOffsetY = parseFloat(document.getElementById('form-img-oy').value) || 0.0;
+
+      const rawCover = document.getElementById('form-song-cover').value.trim();
+      const rawLabelImg = document.getElementById('form-song-label-img').value.trim();
+      const rawBackCover = document.getElementById('form-song-back-cover').value.trim();
+      
+      const cover = normalizeImageUrl(rawCover) || store[targetPl]?.cover || 'assets/soloalbum/SOLOfront_200.jpg';
+      const labelImg = normalizeImageUrl(rawLabelImg) || '';
+      const backCover = normalizeImageUrl(rawBackCover) || '';
+      const lyricsRaw = document.getElementById('form-song-lyrics').value;
+
+      if (!title || !source) return alert('請填寫完整歌名與音訊來源！');
+
+      const songObj = {
+        title,
+        artist,
+        source,
+        volume,
+        cover,
+        labelImg,
+        backCover,
+        imgScale,
+        imgOffsetX,
+        imgOffsetY,
+        duration: 210,
+        lyrics: parseLrc(lyricsRaw)
+      };
+
+      if (editKey) {
+        const [oldPI, oldSI] = editKey.split('_').map(Number);
+        if (oldPI === targetPl) {
+          store[oldPI].songs[oldSI] = songObj;
+        } else {
+          store[oldPI].songs.splice(oldSI, 1);
+          store[targetPl].songs.push(songObj);
+        }
+      } else {
+        store[targetPl].songs.push(songObj);
+      }
+
+      persistData();
+      renderAdminTree();
+      renderUI();
+      resetSongForm();
+      alert(`歌曲《${title}》已成功儲存！`);
+    }
+
+    function addPlaylistHandler() {
+      const name = document.getElementById('admin-new-pl-name').value.trim();
+      if (!name) return alert('請輸入歌單名稱！');
+      store.push({ id: 'pl_' + Date.now(), name, cover: 'assets/soloalbum/SOLOfront_200.jpg', songs: [] });
+      document.getElementById('admin-new-pl-name').value = '';
+      persistData();
+      renderAdminTree();
+      renderUI();
+    }
+
+    // 初始化渲染
+    renderUI();
+    
+    // 預先掛載第一首音訊（支援線上與離線雙軌）
+    if (store && store[plIdx] && store[plIdx].songs && store[plIdx].songs[trackIdx]) {
+      const firstSong = store[plIdx].songs[trackIdx];
+      const resolvedFirst = resolveAudioUrls(firstSong.source);
+      currentFallbackAudioUrl = resolvedFirst.fallback;
+      nativeAudio.src = resolvedFirst.primary;
+      updateMediaSession(firstSong, store[plIdx]);
+    }
+  </script>
+</body>
+</html>
